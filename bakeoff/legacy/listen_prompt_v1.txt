@@ -1,0 +1,9 @@
+Listen to this song and write a short, plain-language report for a producer who does not use technical audio jargon.
+
+Cover:
+1. What you hear (voice, drums, bass, other instruments) and what stands out.
+2. What is too loud, too quiet, too dull, or too harsh.
+3. Concrete setting suggestions for a simple web music editor: volume, low/mid/high tone, and compression, as numbers (for example: vocals volume -2 dB, low tone +1 dB).
+4. Anything else that would help the mix.
+
+Be specific. Use numbers. Avoid unexplained jargon.

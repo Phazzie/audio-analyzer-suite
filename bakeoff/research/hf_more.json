@@ -1,0 +1,278 @@
+{
+  "facebook/sam-audio-small": {
+    "repo": "facebook/sam-audio-small",
+    "status": 200,
+    "total_gb": 5.101,
+    "weight_gb": 5.101,
+    "files": [
+      {
+        "path": "checkpoint.pt",
+        "gb": 5.101,
+        "bytes": 5100547943,
+        "sha256": null
+      },
+      {
+        "path": "LICENSE",
+        "gb": 0.0,
+        "bytes": 7353,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "gb": 0.0,
+        "bytes": 7273,
+        "sha256": null
+      },
+      {
+        "path": "config.json",
+        "gb": 0.0,
+        "bytes": 2251,
+        "sha256": null
+      },
+      {
+        "path": ".gitattributes",
+        "gb": 0.0,
+        "bytes": 1519,
+        "sha256": null
+      }
+    ],
+    "gated_check": null
+  },
+  "facebook/sam-audio-base": {
+    "repo": "facebook/sam-audio-base",
+    "status": 200,
+    "total_gb": 7.725,
+    "weight_gb": 7.725,
+    "files": [
+      {
+        "path": "checkpoint.pt",
+        "gb": 7.725,
+        "bytes": 7725405659,
+        "sha256": null
+      },
+      {
+        "path": "LICENSE",
+        "gb": 0.0,
+        "bytes": 7353,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "gb": 0.0,
+        "bytes": 7273,
+        "sha256": null
+      },
+      {
+        "path": "config.json",
+        "gb": 0.0,
+        "bytes": 2251,
+        "sha256": null
+      },
+      {
+        "path": ".gitattributes",
+        "gb": 0.0,
+        "bytes": 1519,
+        "sha256": null
+      }
+    ],
+    "gated_check": null
+  },
+  "facebook/sam-audio-large": {
+    "repo": "facebook/sam-audio-large",
+    "status": 200,
+    "total_gb": 14.861,
+    "weight_gb": 14.861,
+    "files": [
+      {
+        "path": "checkpoint.pt",
+        "gb": 14.861,
+        "bytes": 14861356211,
+        "sha256": null
+      },
+      {
+        "path": "LICENSE",
+        "gb": 0.0,
+        "bytes": 7353,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "gb": 0.0,
+        "bytes": 7273,
+        "sha256": null
+      },
+      {
+        "path": "config.json",
+        "gb": 0.0,
+        "bytes": 2251,
+        "sha256": null
+      },
+      {
+        "path": ".gitattributes",
+        "gb": 0.0,
+        "bytes": 1519,
+        "sha256": null
+      }
+    ],
+    "gated_check": null
+  },
+  "ASLP-lab/SongFormer": {
+    "repo": "ASLP-lab/SongFormer",
+    "status": 200,
+    "total_gb": 2.965,
+    "weight_gb": 2.964,
+    "files": [
+      {
+        "path": "model.safetensors",
+        "gb": 2.755,
+        "bytes": 2755035132,
+        "sha256": null
+      },
+      {
+        "path": "SongFormer.pt",
+        "gb": 0.104,
+        "bytes": 104493286,
+        "sha256": null
+      },
+      {
+        "path": "SongFormer.safetensors",
+        "gb": 0.104,
+        "bytes": 104468437,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/figs/Table1.png",
+        "gb": 0.001,
+        "bytes": 806922,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/figs/Fig1.png",
+        "gb": 0.0,
+        "bytes": 396320,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/modules/flash_conformer.py",
+        "gb": 0.0,
+        "bytes": 95453,
+        "sha256": null
+      },
+      {
+        "path": "model.py",
+        "gb": 0.0,
+        "bytes": 18578,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/LICENSE",
+        "gb": 0.0,
+        "bytes": 12888,
+        "sha256": null
+      },
+      {
+        "path": "modeling_songformer.py",
+        "gb": 0.0,
+        "bytes": 12436,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/model/musicfm_25hz.py",
+        "gb": 0.0,
+        "bytes": 8615,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/README.md",
+        "gb": 0.0,
+        "bytes": 8166,
+        "sha256": null
+      },
+      {
+        "path": "README.md",
+        "gb": 0.0,
+        "bytes": 6008,
+        "sha256": null
+      },
+      {
+        "path": "postprocessing/helpers.py",
+        "gb": 0.0,
+        "bytes": 3732,
+        "sha256": null
+      },
+      {
+        "path": "muq_config2.json",
+        "gb": 0.0,
+        "bytes": 3719,
+        "sha256": null
+      },
+      {
+        "path": "dataset/label2id.py",
+        "gb": 0.0,
+        "bytes": 3341,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/modules/conv.py",
+        "gb": 0.0,
+        "bytes": 3154,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/modules/random_quantizer.py",
+        "gb": 0.0,
+        "bytes": 3055,
+        "sha256": null
+      },
+      {
+        "path": "model_config.py",
+        "gb": 0.0,
+        "bytes": 2725,
+        "sha256": null
+      },
+      {
+        "path": "postprocessing/functional.py",
+        "gb": 0.0,
+        "bytes": 2567,
+        "sha256": null
+      },
+      {
+        "path": "msd_stats.json",
+        "gb": 0.0,
+        "bytes": 2531,
+        "sha256": null
+      },
+      {
+        "path": "musicfm/modules/features.py",
+        "gb": 0.0,
+        "bytes": 1869,
+        "sha256": null
+      },
+      {
+        "path": ".gitattributes",
+        "gb": 0.0,
+        "bytes": 1561,
+        "sha256": null
+      },
+      {
+        "path": "configuration_songformer.py",
+        "gb": 0.0,
+        "bytes": 736,
+        "sha256": null
+      },
+      {
+        "path": "config.json",
+        "gb": 0.0,
+        "bytes": 655,
+        "sha256": null
+      },
+      {
+        "path": ".gitignore",
+        "gb": 0.0,
+        "bytes": 617,
+        "sha256": null
+      }
+    ],
+    "gated_check": null
+  }
+}

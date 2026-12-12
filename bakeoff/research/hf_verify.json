@@ -1,0 +1,155 @@
+[
+  {
+    "repo": "facebook/sam-audio-large",
+    "status": 200,
+    "ok": true,
+    "files": 5,
+    "total_gb": 14.861,
+    "weight_gb": 14.861,
+    "gated": "manual"
+  },
+  {
+    "repo": "ASLP-lab/SongFormer",
+    "status": 200,
+    "ok": true,
+    "files": 30,
+    "total_gb": 2.965,
+    "weight_gb": 2.964,
+    "gated": false
+  },
+  {
+    "repo": "nvidia/music-flamingo-2601-hf",
+    "status": 200,
+    "ok": true,
+    "files": 13,
+    "total_gb": 16.547,
+    "weight_gb": 16.535,
+    "gated": false
+  },
+  {
+    "repo": "nvidia/audio-flamingo-next-hf",
+    "status": 200,
+    "ok": true,
+    "files": 12,
+    "total_gb": 16.546,
+    "weight_gb": 16.535,
+    "gated": false
+  },
+  {
+    "repo": "nvidia/audio-flamingo-3-hf",
+    "status": 200,
+    "ok": true,
+    "files": 27,
+    "total_gb": 34.496,
+    "weight_gb": 34.479,
+    "gated": false
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Music-8B-Instruct",
+    "status": 200,
+    "ok": true,
+    "files": 24,
+    "total_gb": 18.119,
+    "weight_gb": 18.105,
+    "gated": false
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Audio-8B-Thinking",
+    "status": 200,
+    "ok": true,
+    "files": 30,
+    "total_gb": 18.118,
+    "weight_gb": 18.105,
+    "gated": false
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-R1",
+    "status": 200,
+    "ok": true,
+    "files": 19,
+    "total_gb": 66.988,
+    "weight_gb": 66.974,
+    "gated": "auto"
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-R1.1",
+    "status": 200,
+    "ok": true,
+    "files": 20,
+    "total_gb": 66.988,
+    "weight_gb": 66.974,
+    "gated": false
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-2-mini",
+    "status": 200,
+    "ok": true,
+    "files": 27,
+    "total_gb": 17.884,
+    "weight_gb": 17.862,
+    "gated": false
+  },
+  {
+    "repo": "moonshotai/Kimi-Audio-7B-Instruct",
+    "status": 200,
+    "ok": true,
+    "files": 47,
+    "total_gb": 38.541,
+    "weight_gb": 38.541,
+    "gated": false
+  },
+  {
+    "repo": "openbmb/MiniCPM-o-4_5",
+    "status": 200,
+    "ok": true,
+    "files": 47,
+    "total_gb": 20.034,
+    "weight_gb": 19.975,
+    "gated": false
+  },
+  {
+    "repo": "XiaomiMiMo/MiMo-Audio-7B-Instruct",
+    "status": 200,
+    "ok": true,
+    "files": 14,
+    "total_gb": 16.053,
+    "weight_gb": 16.037,
+    "gated": false
+  },
+  {
+    "repo": "XiaomiMiMo/MiMo-Audio-Tokenizer",
+    "status": 200,
+    "ok": true,
+    "files": 4,
+    "total_gb": 3.907,
+    "weight_gb": 3.907,
+    "gated": false
+  },
+  {
+    "repo": "google/gemma-4-12B-it",
+    "status": 200,
+    "ok": true,
+    "files": 9,
+    "total_gb": 23.952,
+    "weight_gb": 23.92,
+    "gated": false
+  },
+  {
+    "repo": "mistralai/Voxtral-Small-24B-2507",
+    "status": 200,
+    "ok": true,
+    "files": 20,
+    "total_gb": 97.062,
+    "weight_gb": 97.047,
+    "gated": false
+  },
+  {
+    "repo": "barry-mir/stemfx-bsfilm",
+    "status": 200,
+    "ok": true,
+    "files": 3,
+    "total_gb": 0.115,
+    "weight_gb": 0.115,
+    "gated": false
+  }
+]

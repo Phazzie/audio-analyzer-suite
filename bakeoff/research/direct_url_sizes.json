@@ -1,0 +1,15 @@
+{
+  "checked": "2026-11-22",
+  "files": {
+    "model_bs_roformer_ep_317_sdr_12.9755.yaml": 2273,
+    "model_bs_roformer_ep_317_sdr_12.9755.ckpt": 639331213,
+    "vocals_mel_band_roformer.ckpt": 913106900,
+    "mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt": 913096801,
+    "955717e8-8726e21a.th": 84141911,
+    "5c90dfd2-34c22ccb.th": 54996327,
+    "audiosep_base_4M_steps.ckpt": 1264844076,
+    "music_speech_audioset_epoch_15_esc_89.98.pt": 2352471003,
+    "ev-pre-aug.ckpt": 645470187,
+    "FxGenerator_public.pt": 1226566373
+  }
+}

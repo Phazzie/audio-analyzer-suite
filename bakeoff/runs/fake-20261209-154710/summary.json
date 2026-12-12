@@ -1,0 +1,52 @@
+[
+  {
+    "pod": "split",
+    "id": null,
+    "card": null,
+    "rate": null,
+    "minutes": 0,
+    "usd": 0.0,
+    "result": "pending",
+    "why": ""
+  },
+  {
+    "pod": "mix",
+    "id": null,
+    "card": null,
+    "rate": null,
+    "minutes": 0,
+    "usd": 0.0,
+    "result": "pending",
+    "why": ""
+  },
+  {
+    "pod": "listen-a",
+    "id": null,
+    "card": null,
+    "rate": null,
+    "minutes": 0,
+    "usd": 0.0,
+    "result": "pending",
+    "why": ""
+  },
+  {
+    "pod": "listen-b",
+    "id": null,
+    "card": null,
+    "rate": null,
+    "minutes": 0,
+    "usd": 0.0,
+    "result": "pending",
+    "why": ""
+  },
+  {
+    "pod": "r11",
+    "id": null,
+    "card": null,
+    "rate": null,
+    "minutes": 0,
+    "usd": 0.0,
+    "result": "pending",
+    "why": ""
+  }
+]

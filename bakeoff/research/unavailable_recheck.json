@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-11-22T10:40:00-05:00",
+  "text2fx": {
+    "verdict": "official_code_runnable_no_custom_weights",
+    "paper": "https://arxiv.org/abs/2409.18847",
+    "code": "https://github.com/anniejchu/text2fx",
+    "demo": "https://anniejchu.github.io/text2fx/",
+    "lab": "https://interactiveaudiolab.github.io/project/text2fx.html",
+    "colab": "https://colab.research.google.com/github/anniejchu/text2fx/blob/main/notebooks/demo.ipynb",
+    "clap_weights": "microsoft/msclap CLAP_weights_2023.pth 0.69 GB",
+    "method": "Single-instance optimization with Microsoft CLAP 2023 + dasp-pytorch. No Text2FX-trained checkpoint.",
+    "earlier_miss": "First pass searched csteinmetz1/Text2FX and adobe-research/Text2FX (404). Official author repo is anniejchu/text2fx."
+  },
+  "diff2mix": {
+    "verdict": "official_placeholder_repo_code_not_released",
+    "paper": "https://arxiv.org/abs/2608.05442",
+    "project_page": "https://zys711.github.io/Diff2Mix/",
+    "official_repo": "https://github.com/zys711/Diff2Mix",
+    "readme": "Code will be available soon.",
+    "pushed_at": "2026-08-05T23:53:48Z",
+    "releases": [],
+    "issues": [],
+    "hf": "no models/spaces/datasets named diff2mix",
+    "zenodo_hits_relevant": 0,
+    "rebuild": "Large research reimplementation plus training. Not a bake-off task."
+  },
+  "diff_mst": {
+    "verdict": "official_code_no_public_weights",
+    "paper": "https://arxiv.org/abs/2407.08889",
+    "code": "https://github.com/sai-soum/Diff-MST",
+    "project_page": "https://sai-soum.github.io/projects/diffmst",
+    "project_page_trailing_slash": "404",
+    "releases": "none",
+    "weights_issue": "https://github.com/sai-soum/Diff-MST/issues/27 opened 2024-09-06, still open, 0 comments on 2026-11-22",
+    "local_ckpt_paths_only": [
+      "/Users/svanka/Downloads/b4naquji/checkpoints/epoch=191-step=626608.ckpt",
+      "/import/c4dm-datasets-ext/Diff-MST/DiffMST/b4naquji/checkpoints/epoch=191-step=626608.ckpt"
+    ],
+    "hf": "no relevant models",
+    "zenodo": "no relevant records",
+    "retrain": "Paper: 190M params, 1.16M steps, licensed multitrack data. Large job."
+  },
+  "moises_light": {
+    "verdict": "no_official_or_unofficial_trained_weights",
+    "paper": "https://arxiv.org/abs/2510.06785",
+    "company_blog": "https://music.ai/blog/research/Moises-Research-Innovations-2025/",
+    "official_github_404": ["moises-ai/moises-light", "MusicAI/moises-light", "moises-ai/Moises-Light"],
+    "unofficial_architecture": "https://github.com/crlandsc/moises-light",
+    "unofficial_releases_have_weights": false,
+    "hf": "no models/spaces/datasets named moises-light",
+    "train_ourselves": "Medium job (~5.5M params) but needs MUSDB-HQ/MoisesDB licenses; result would not be the paper weights. Not recommended for this bake-off."
+  },
+  "download_speed_this_box": [
+    {"file": "ASLP-lab/SongFormer/model.safetensors", "gb": 2.755, "seconds": 14.81, "MB_s": 186.08, "cached": false},
+    {"file": "microsoft/msclap/CLAP_weights_2022.pth", "gb": 2.334, "seconds": 16.79, "MB_s": 139.03, "isolated_cache": true}
+  ]
+}

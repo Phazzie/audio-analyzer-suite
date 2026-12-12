@@ -1,0 +1,1458 @@
+[
+  {
+    "repo": "nvidia/music-flamingo-2601-hf",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-01-01T09:33:48.000Z",
+    "modified": "2026-04-09T15:20:00.000Z",
+    "safetensors_total_params": 8267215360,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 13,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/audio-flamingo-next-hf",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-05T22:22:34.000Z",
+    "modified": "2026-05-13T18:38:05.000Z",
+    "safetensors_total_params": 8267215360,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 12,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/audio-flamingo-next-think-hf",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-05T22:23:00.000Z",
+    "modified": "2026-05-13T18:38:05.000Z",
+    "safetensors_total_params": 8267215360,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 12,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/audio-flamingo-next-captioner-hf",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-05T22:23:21.000Z",
+    "modified": "2026-05-13T18:38:05.000Z",
+    "safetensors_total_params": 8267215360,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 12,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/audio-flamingo-3",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-07-10T07:47:16.000Z",
+    "modified": "2025-11-28T20:08:23.000Z",
+    "safetensors_total_params": null,
+    "weight_files": [
+      {
+        "name": "llm/model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "sound_mm_projector/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "sound_tower/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "stage35/adapter_model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "stage35/non_lora_trainables.bin",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 29,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/audio-flamingo-3-hf",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-10-24T17:38:40.000Z",
+    "modified": "2026-04-13T08:08:11.000Z",
+    "safetensors_total_params": 8267215360,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "think/adapter_model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "think/non_lora_trainables.bin",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 27,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "nvidia/AF3",
+    "status": 404,
+    "ok": false,
+    "error": "{'error': '{\"error\":\"Repository not found\"}'}"
+  },
+  {
+    "repo": "nvidia/audio-flamingo-3-chat",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-07-10T07:48:07.000Z",
+    "modified": "2025-07-14T04:30:29.000Z",
+    "safetensors_total_params": null,
+    "weight_files": [
+      {
+        "name": "llm/model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "llm/model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "sound_mm_projector/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "sound_tower/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 25,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Music-8B-Instruct",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-21T09:27:21.000Z",
+    "modified": "2026-05-01T15:10:37.000Z",
+    "safetensors_total_params": 9052463488,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 24,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Music-8B-Thinking",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-21T09:25:53.000Z",
+    "modified": "2026-05-01T15:12:38.000Z",
+    "safetensors_total_params": 9052463488,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 25,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Audio-8B-Thinking",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-13T11:55:56.000Z",
+    "modified": "2026-09-25T07:49:36.000Z",
+    "safetensors_total_params": 9052463488,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 30,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "OpenMOSS-Team/MOSS-Audio-8B-Instruct",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-04-13T11:17:35.000Z",
+    "modified": "2026-09-25T07:46:36.000Z",
+    "safetensors_total_params": 9052463488,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 31,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-R1",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-11-18T13:49:22.000Z",
+    "modified": "2025-12-02T05:45:51.000Z",
+    "safetensors_total_params": 33487033600,
+    "weight_files": [
+      {
+        "name": "model-00001.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00005.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00006.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00007.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 19,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-R1.1",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-01-14T06:37:24.000Z",
+    "modified": "2026-02-14T09:35:25.000Z",
+    "safetensors_total_params": 33487033600,
+    "weight_files": [
+      {
+        "name": "model-00001.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00005.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00006.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00007.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 20,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-2-mini",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-08-28T07:12:50.000Z",
+    "modified": "2026-02-14T09:32:03.000Z",
+    "safetensors_total_params": 8315179264,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/campplus.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/flow.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/hift.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/speech_tokenizer_v2_25hz.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 27,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-2-mini-Instruct",
+    "status": 404,
+    "ok": false,
+    "error": "{'error': '{\"error\":\"Repository not found\"}'}"
+  },
+  {
+    "repo": "stepfun-ai/Step-Audio-2-mini-Think",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-09-11T07:59:58.000Z",
+    "modified": "2025-09-11T09:13:02.000Z",
+    "safetensors_total_params": 8315179264,
+    "weight_files": [
+      {
+        "name": "model-00001.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/campplus.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/flow.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/hift.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "token2wav/speech_tokenizer_v2_25hz.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 25,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "moonshotai/Kimi-Audio-7B-Instruct",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-04-25T08:05:10.000Z",
+    "modified": "2025-05-29T03:01:58.000Z",
+    "safetensors_total_params": 9766336640,
+    "weight_files": [
+      {
+        "name": "audio_detokenizer/model.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-1-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-10-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-11-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-12-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-13-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-14-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-15-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-16-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-17-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-18-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-19-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-2-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-20-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-21-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-22-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-23-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-24-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-25-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-26-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-27-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-28-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-29-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-3-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-30-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-31-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-32-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-33-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-34-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-35-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-36-of-36.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-4-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-5-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-6-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-7-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-8-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-9-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "vocoder/model.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "whisper-large-v3/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 64,
+    "siblings_have_sizes": false,
+    "card_license": "mit",
+    "tags": []
+  },
+  {
+    "repo": "moonshotai/Kimi-Audio-7B",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-04-25T12:22:40.000Z",
+    "modified": "2025-05-29T03:01:50.000Z",
+    "safetensors_total_params": 9766336640,
+    "weight_files": [
+      {
+        "name": "audio_detokenizer/model.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-1-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-10-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-11-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-12-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-13-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-14-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-15-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-16-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-17-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-18-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-19-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-2-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-20-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-21-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-22-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-23-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-24-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-25-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-26-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-27-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-28-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-29-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-3-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-30-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-31-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-32-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-33-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-34-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-35-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-36-of-36.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-4-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-5-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-6-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-7-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-8-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-9-of-35.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "vocoder/model.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "whisper-large-v3/model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 64,
+    "siblings_have_sizes": false,
+    "card_license": "mit",
+    "tags": []
+  },
+  {
+    "repo": "openbmb/MiniCPM-o-4_5",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-02-03T14:10:39.000Z",
+    "modified": "2026-11-09T08:13:19.000Z",
+    "safetensors_total_params": 9371787666,
+    "weight_files": [
+      {
+        "name": "assets/token2wav/campplus.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "assets/token2wav/flow.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "assets/token2wav/hift.pt",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "assets/token2wav/speech_tokenizer_v2_25hz.onnx",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 54,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "XiaomiMiMo/MiMo-Audio-7B-Instruct",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-09-18T21:28:00.000Z",
+    "modified": "2026-10-28T14:11:06.000Z",
+    "safetensors_total_params": 8018587648,
+    "weight_files": [
+      {
+        "name": "model-00001-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00004.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 14,
+    "siblings_have_sizes": false,
+    "card_license": "mit",
+    "tags": []
+  },
+  {
+    "repo": "XiaomiMiMo/MiMo-Audio-Tokenizer",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-09-18T20:56:05.000Z",
+    "modified": "2026-10-28T14:11:25.000Z",
+    "safetensors_total_params": 1295799574,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 4,
+    "siblings_have_sizes": false,
+    "card_license": "mit",
+    "tags": []
+  },
+  {
+    "repo": "google/gemma-4-12B-it",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2026-05-23T01:17:15.000Z",
+    "modified": "2026-10-30T15:47:58.000Z",
+    "safetensors_total_params": 11959730224,
+    "weight_files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 9,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "mistralai/Voxtral-Small-24B-2507",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-07-01T14:11:59.000Z",
+    "modified": "2025-12-20T23:34:49.000Z",
+    "safetensors_total_params": 24261800960,
+    "weight_files": [
+      {
+        "name": "consolidated.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00001-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00003-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00004-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00005-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00006-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00007-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00008-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00009-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00010-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00011-of-00011.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 20,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "mistralai/Voxtral-Mini-3B-2507",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-07-01T14:11:46.000Z",
+    "modified": "2025-07-28T17:16:11.000Z",
+    "safetensors_total_params": 4676271104,
+    "weight_files": [
+      {
+        "name": "consolidated.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "bytes": 0,
+        "gb": 0.0
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 11,
+    "siblings_have_sizes": false,
+    "card_license": "apache-2.0",
+    "tags": []
+  },
+  {
+    "repo": "Audio-AGI/AudioSep",
+    "status": 404,
+    "ok": false,
+    "error": "{'error': '{\"error\":\"Repository not found\"}'}"
+  },
+  {
+    "repo": "facebook/sam-audio",
+    "status": 404,
+    "ok": false,
+    "error": "{'error': '{\"error\":\"Repository not found\"}'}"
+  },
+  {
+    "repo": "facebook/sam-audio-large",
+    "status": 200,
+    "ok": true,
+    "gated": null,
+    "private": null,
+    "pipeline": null,
+    "library": null,
+    "created": "2025-12-12T21:24:20.000Z",
+    "modified": "2025-12-30T19:52:21.000Z",
+    "safetensors_total_params": null,
+    "weight_files": [
+      {
+        "name": "checkpoint.pt",
+        "bytes": 0,
+        "gb": 0.0
+      }
+    ],
+    "weight_gb_from_siblings": null,
+    "sibling_count": 5,
+    "siblings_have_sizes": false,
+    "card_license": "other",
+    "tags": []
+  },
+  {
+    "repo": "facebook/SAM-Audio",
+    "status": 404,
+    "ok": false,
+    "error": "{'error': '{\"error\":\"Repository not found\"}'}"
+  }
+]

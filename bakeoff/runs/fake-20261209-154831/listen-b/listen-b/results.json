@@ -1,0 +1,117 @@
+{
+  "pod": "listen-b",
+  "finished": "2026-12-09 15:49:17",
+  "minutes": 0.5,
+  "ok": 9,
+  "runs": 9,
+  "rows": [
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "smoke",
+      "tool": "loudness",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 1.9,
+      "problems": "",
+      "finished": "2026-12-09 15:48:49"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "smoke",
+      "tool": "librosa",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 6.7,
+      "problems": "",
+      "finished": "2026-12-09 15:48:56"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "smoke",
+      "tool": "moss-music",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.3,
+      "problems": "",
+      "finished": "2026-12-09 15:48:56"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 3.6,
+      "problems": "",
+      "finished": "2026-12-09 15:49:00"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 2.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:02"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 7.2,
+      "problems": "",
+      "finished": "2026-12-09 15:49:10"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 6.3,
+      "problems": "",
+      "finished": "2026-12-09 15:49:16"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "moss-music",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:17"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-b",
+      "phase": "real",
+      "tool": "moss-music",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:17"
+    }
+  ]
+}

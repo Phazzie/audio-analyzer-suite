@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "created": "2026-11-23",
+    "timezone": "America/New_York",
+    "prices_source": "https://api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD plus api.runpod.io/graphql",
+    "prices_retrieved": "2026-11-23T02:24:00-05:00",
+    "cloud": "COMMUNITY",
+    "shared_volume": false,
+    "download_speed_assumed_MBps": 150,
+    "notes": "Eight Community (or Secure fallback) pods in parallel, no shared volume. Step-Audio-R1.1 is a trial on its own RTX PRO 6000 96 GB, batching 3\u20134 songs. Voxtral is not in this run. All-In-One is a trial on the split-measure pod. Launcher still does nothing unless --go is passed.",
+    "updated": "2026-11-23T10:26:00-05:00"
+  },
+  "previous_2pod_secure": {
+    "wall_clock_min": [
+      195,
+      465
+    ],
+    "cost_usd": [
+      3.5,
+      9.3
+    ],
+    "volume_usd_per_month_500gb": 35,
+    "summary": "Secure A40 then Secure 96GB, shared volume, sequential."
+  },
+  "pods": [
+    {
+      "id": "split-measure",
+      "name": "bakeoff-split-measure",
+      "role": "Cut the song into parts and take measurements",
+      "tools": [
+        "karaoke",
+        "bs-roformer",
+        "mel-roformer",
+        "htdemucs-4",
+        "sam-audio",
+        "songformer",
+        "beat-this",
+        "allin1",
+        "pyloudnorm",
+        "librosa",
+        "band-mask"
+      ],
+      "download_gb": 20.37,
+      "download_gb_note": "karaoke 0.913 + BS 0.639 + Mel 0.913 + Demucs 4 0.084 + SAM-Audio 14.861 + SongFormer 2.964; All-In-One and Beat This! download on first run (official sizes not posted as one number)",
+      "disk_gb": 80,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX A6000",
+          "name": "RTX A6000",
+          "memory_gb": 48,
+          "community_price": 0.33,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 5000 Ada Generation",
+          "name": "RTX 5000 Ada",
+          "memory_gb": 32,
+          "community_price": 0.49,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada",
+          "memory_gb": 48,
+          "community_price": 0.74,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA L40S",
+          "name": "L40S",
+          "memory_gb": 48,
+          "community_price": 0.79,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          2,
+          4
+        ],
+        "install": [
+          14,
+          22
+        ],
+        "run_3to4_songs": [
+          15,
+          30
+        ],
+        "total": [
+          30,
+          55
+        ]
+      },
+      "cost_usd": [
+        0.17,
+        0.72
+      ],
+      "cost_note": "Primary $0.33/hr * 40-62 min; upper bound uses $0.49 fallback Upper bound allows Community L40S $0.79/hr or Secure A40 $0.59/hr if cheap 32\u201348 GB Community cards are out of stock.",
+      "secure_fallback": [
+        {
+          "id": "NVIDIA A40",
+          "name": "A40",
+          "memory_gb": 48,
+          "secure_price": 0.59,
+          "community_price": null,
+          "community_offered": false,
+          "cloud": "SECURE"
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada Secure",
+          "memory_gb": 48,
+          "secure_price": 1.09,
+          "community_offered": true,
+          "cloud": "SECURE"
+        }
+      ],
+      "notes": "Includes SAM-Audio, Beat This!, SongFormer, and a trial of All-In-One in its own software environment. Mixers still run their own Demucs so they do not wait.",
+      "songs": "3-4"
+    },
+    {
+      "id": "mix-text2fx",
+      "name": "bakeoff-mix-text2fx",
+      "role": "Turn text phrases into exact tone-knob numbers",
+      "tools": [
+        "text2fx",
+        "dasp"
+      ],
+      "download_gb": 0.69,
+      "download_gb_note": "Microsoft CLAP 2023 only; dasp has no weights",
+      "disk_gb": 40,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA GeForce RTX 4090",
+          "name": "RTX 4090",
+          "memory_gb": 24,
+          "community_price": 0.34,
+          "availability_at_check": "MEDIUM",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX A5000",
+          "name": "RTX A5000",
+          "memory_gb": 24,
+          "community_price": 0.16,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          1,
+          2
+        ],
+        "install": [
+          8,
+          12
+        ],
+        "run_3to4_songs": [
+          16,
+          32
+        ],
+        "total": [
+          25,
+          46
+        ]
+      },
+      "cost_usd": [
+        0.14,
+        0.26
+      ],
+      "songs": "3-4"
+    },
+    {
+      "id": "mix-auto",
+      "name": "bakeoff-mix-auto",
+      "role": "Automatic mixers; each runs the tiny Demucs splitter first so it does not wait on the split pod",
+      "tools": [
+        "stemfx",
+        "megami",
+        "fxnorm",
+        "llm2fx",
+        "htdemucs-4"
+      ],
+      "download_gb": 1.66,
+      "download_gb_note": "StemFX 0.115 + MEGAMI 1.437 + FxNorm 0.020 + Demucs 4 0.084",
+      "disk_gb": 50,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA GeForce RTX 4090",
+          "name": "RTX 4090",
+          "memory_gb": 24,
+          "community_price": 0.34,
+          "availability_at_check": "MEDIUM",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX A5000",
+          "name": "RTX A5000",
+          "memory_gb": 24,
+          "community_price": 0.16,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          1,
+          2
+        ],
+        "install": [
+          12,
+          18
+        ],
+        "run_3to4_songs": [
+          16,
+          28
+        ],
+        "total": [
+          29,
+          48
+        ]
+      },
+      "cost_usd": [
+        0.16,
+        0.27
+      ],
+      "notes": "Demucs is duplicated here on purpose (0.084 GB, seconds) so this pod does not wait for stems.",
+      "songs": "3-4"
+    },
+    {
+      "id": "listen-music-flamingo",
+      "name": "bakeoff-listen-mf",
+      "role": "Music-specialized listener",
+      "tools": [
+        "music-flamingo"
+      ],
+      "download_gb": 16.547,
+      "disk_gb": 50,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX A6000",
+          "name": "RTX A6000",
+          "memory_gb": 48,
+          "community_price": 0.33,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 5000 Ada Generation",
+          "name": "RTX 5000 Ada",
+          "memory_gb": 32,
+          "community_price": 0.49,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada",
+          "memory_gb": 48,
+          "community_price": 0.74,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA L40S",
+          "name": "L40S",
+          "memory_gb": 48,
+          "community_price": 0.79,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          2,
+          3
+        ],
+        "install": [
+          6,
+          8
+        ],
+        "run_3to4_songs": [
+          12,
+          32
+        ],
+        "total": [
+          20,
+          43
+        ]
+      },
+      "cost_usd": [
+        0.11,
+        0.57
+      ],
+      "secure_fallback": [
+        {
+          "id": "NVIDIA A40",
+          "name": "A40",
+          "memory_gb": 48,
+          "secure_price": 0.59,
+          "community_price": null,
+          "community_offered": false,
+          "cloud": "SECURE"
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada Secure",
+          "memory_gb": 48,
+          "secure_price": 1.09,
+          "community_offered": true,
+          "cloud": "SECURE"
+        }
+      ],
+      "cost_note": " Upper bound allows Community L40S $0.79/hr or Secure A40 $0.59/hr if cheap 32\u201348 GB Community cards are out of stock.",
+      "songs": "3-4"
+    },
+    {
+      "id": "listen-af-next",
+      "name": "bakeoff-listen-afnext",
+      "role": "Next-generation general audio listener",
+      "tools": [
+        "af-next"
+      ],
+      "download_gb": 16.546,
+      "disk_gb": 50,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX A6000",
+          "name": "RTX A6000",
+          "memory_gb": 48,
+          "community_price": 0.33,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 5000 Ada Generation",
+          "name": "RTX 5000 Ada",
+          "memory_gb": 32,
+          "community_price": 0.49,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada",
+          "memory_gb": 48,
+          "community_price": 0.74,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA L40S",
+          "name": "L40S",
+          "memory_gb": 48,
+          "community_price": 0.79,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          2,
+          3
+        ],
+        "install": [
+          6,
+          8
+        ],
+        "run_3to4_songs": [
+          12,
+          32
+        ],
+        "total": [
+          20,
+          43
+        ]
+      },
+      "cost_usd": [
+        0.11,
+        0.57
+      ],
+      "secure_fallback": [
+        {
+          "id": "NVIDIA A40",
+          "name": "A40",
+          "memory_gb": 48,
+          "secure_price": 0.59,
+          "community_price": null,
+          "community_offered": false,
+          "cloud": "SECURE"
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada Secure",
+          "memory_gb": 48,
+          "secure_price": 1.09,
+          "community_offered": true,
+          "cloud": "SECURE"
+        }
+      ],
+      "cost_note": " Upper bound allows Community L40S $0.79/hr or Secure A40 $0.59/hr if cheap 32\u201348 GB Community cards are out of stock.",
+      "songs": "3-4"
+    },
+    {
+      "id": "listen-moss-music",
+      "name": "bakeoff-listen-moss",
+      "role": "Music-specialized listener from the MOSS lab",
+      "tools": [
+        "moss-music"
+      ],
+      "download_gb": 18.119,
+      "disk_gb": 50,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX A6000",
+          "name": "RTX A6000",
+          "memory_gb": 48,
+          "community_price": 0.33,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 5000 Ada Generation",
+          "name": "RTX 5000 Ada",
+          "memory_gb": 32,
+          "community_price": 0.49,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada",
+          "memory_gb": 48,
+          "community_price": 0.74,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA L40S",
+          "name": "L40S",
+          "memory_gb": 48,
+          "community_price": 0.79,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          2,
+          3
+        ],
+        "install": [
+          6,
+          8
+        ],
+        "run_3to4_songs": [
+          12,
+          32
+        ],
+        "total": [
+          20,
+          43
+        ]
+      },
+      "cost_usd": [
+        0.11,
+        0.57
+      ],
+      "secure_fallback": [
+        {
+          "id": "NVIDIA A40",
+          "name": "A40",
+          "memory_gb": 48,
+          "secure_price": 0.59,
+          "community_price": null,
+          "community_offered": false,
+          "cloud": "SECURE"
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada Secure",
+          "memory_gb": 48,
+          "secure_price": 1.09,
+          "community_offered": true,
+          "cloud": "SECURE"
+        }
+      ],
+      "cost_note": " Upper bound allows Community L40S $0.79/hr or Secure A40 $0.59/hr if cheap 32\u201348 GB Community cards are out of stock.",
+      "songs": "3-4"
+    },
+    {
+      "id": "listen-step-mini",
+      "name": "bakeoff-listen-stepmini",
+      "role": "Smaller listener from the same lab as the giant model",
+      "tools": [
+        "step-mini"
+      ],
+      "download_gb": 17.884,
+      "disk_gb": 50,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX A6000",
+          "name": "RTX A6000",
+          "memory_gb": 48,
+          "community_price": 0.33,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 5000 Ada Generation",
+          "name": "RTX 5000 Ada",
+          "memory_gb": 32,
+          "community_price": 0.49,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada",
+          "memory_gb": 48,
+          "community_price": 0.74,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA L40S",
+          "name": "L40S",
+          "memory_gb": 48,
+          "community_price": 0.79,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "download": [
+          2,
+          4
+        ],
+        "install": [
+          8,
+          12
+        ],
+        "run_3to4_songs": [
+          12,
+          32
+        ],
+        "total": [
+          22,
+          48
+        ]
+      },
+      "cost_usd": [
+        0.12,
+        0.63
+      ],
+      "notes": "Needs its own software pin, so install is a bit longer.",
+      "secure_fallback": [
+        {
+          "id": "NVIDIA A40",
+          "name": "A40",
+          "memory_gb": 48,
+          "secure_price": 0.59,
+          "community_price": null,
+          "community_offered": false,
+          "cloud": "SECURE"
+        },
+        {
+          "id": "NVIDIA RTX 6000 Ada Generation",
+          "name": "RTX 6000 Ada Secure",
+          "memory_gb": 48,
+          "secure_price": 1.09,
+          "community_offered": true,
+          "cloud": "SECURE"
+        }
+      ],
+      "cost_note": " Upper bound allows Community L40S $0.79/hr or Secure A40 $0.59/hr if cheap 32\u201348 GB Community cards are out of stock.",
+      "songs": "3-4"
+    },
+    {
+      "id": "listen-step-r11",
+      "name": "bakeoff-listen-stepr11",
+      "role": "Trial of the large StepFun listener, on its own 96 GB card, 3\u20134 songs in one batch",
+      "tools": [
+        "step-r11"
+      ],
+      "download_gb": 66.988,
+      "disk_gb": 130,
+      "gpu_pref": [
+        {
+          "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "name": "RTX PRO 6000",
+          "memory_gb": 96,
+          "community_price": 1.69,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        },
+        {
+          "id": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+          "name": "RTX PRO 6000 WK",
+          "memory_gb": 96,
+          "community_price": 1.69,
+          "availability_at_check": "LOW",
+          "community_offered": true
+        }
+      ],
+      "minutes": {
+        "boot": [
+          1,
+          4
+        ],
+        "download": [
+          6,
+          8
+        ],
+        "install": [
+          2,
+          8
+        ],
+        "load": [
+          1,
+          3
+        ],
+        "run_3to4_songs": [
+          12,
+          32
+        ],
+        "sync": [
+          1,
+          2
+        ],
+        "total": [
+          25,
+          45
+        ]
+      },
+      "cost_usd": [
+        0.7,
+        1.27
+      ],
+      "songs": "3-4",
+      "cost_note": "Community RTX PRO 6000 96 GB at $1.69/hr. Tightened estimate overlaps the 67 GB download with install, uses the official StepFun vLLM image, and batches 3\u20134 songs.",
+      "notes": "Default path is official full-quality weights plus the official custom vLLM Docker image (stepfun2025/vllm:step-audio-2-v20250909), tensor-parallel-size 1 on a single 96 GB card. Start the weight download as soon as the pod boots, in parallel with any remaining install. A community NVFP4 quantization exists (TransWithAI/Step-Audio-R1.1-NVFP4) but the model card is empty and quality is untested; do not use it as the default."
+    }
+  ],
+  "post": {
+    "id": "box-post",
+    "tools": [
+      "checklist",
+      "bounce"
+    ],
+    "notes": "Run on the box after every pod has pushed results back. Seconds, no GPU cost."
+  },
+  "totals": {
+    "n_pods": 8,
+    "wall_clock_min": [
+      30,
+      55
+    ],
+    "cost_usd": [
+      1.62,
+      4.86
+    ],
+    "volume_usd": 0,
+    "download_gb_sum": 158.804,
+    "songs": "3-4"
+  },
+  "alternatives": {
+    "cpu_meter_pod": "Not recommended. CPU pods are Secure-priced only (about $0.03\u2013$0.065 per vCPU/hr) with no Community CPU price. SongFormer and Beat This! want a GPU. The cheap meters already ride along on the split-measure pod and finish inside that same 40\u201362 minute window, so a CPU-only pod does not shorten wall-clock time.",
+    "split_first_then_hand_stems": "Not recommended as a wait-for-split design. The split-measure pod can take 40\u201362 minutes because SAM-Audio is large. The mixers only need a fast four-part split, and Demucs 4 does that in seconds (0.084 GB). Each mixer pod therefore runs its own copy of Demucs and starts mixing immediately. SAM stays on the split pod for the 'type the name of a sound' job.",
+    "shared_network_volume": "Several pods can officially mount one volume at once, but you must be careful with writes or files can get corrupted. Network volumes for pods are Secure Cloud only, must be in the same data center, and cost $0.07/GB/month (about $35/month for 500 GB). That would also lock every pod into higher Secure prices. For a one-shot bake-off this is worse than each pod downloading only its own files to local disk.",
+    "stock_resilient_6pod": "If cheap 48 GB Community cards are too scarce to start five mid-size listeners at once, pair them: Music Flamingo + AF-Next on one card, MOSS-Music + Step-mini on another. Wall-clock stays about the same because the two giants still take up to about 67 minutes. The mid pods stretch to about 25\u201365 minutes."
+  }
+}

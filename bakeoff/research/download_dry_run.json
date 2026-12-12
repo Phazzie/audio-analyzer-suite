@@ -1,0 +1,151 @@
+{
+  "counts": {
+    "dry": 24
+  },
+  "jobs": [
+    {
+      "kind": "git",
+      "tool": "query-bandit",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/kwatcharasupat/query-bandit.git /tmp/advrev/c/query-bandit"
+    },
+    {
+      "kind": "git",
+      "tool": "sam-audio",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/facebookresearch/sam-audio.git /tmp/advrev/c/sam-audio"
+    },
+    {
+      "kind": "git",
+      "tool": "AudioSep",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/Audio-AGI/AudioSep.git /tmp/advrev/c/AudioSep"
+    },
+    {
+      "kind": "git",
+      "tool": "python-audio-separator",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/nomadkaraoke/python-audio-separator.git /tmp/advrev/c/python-audio-separator"
+    },
+    {
+      "kind": "git",
+      "tool": "SCNet",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/starrytong/SCNet.git /tmp/advrev/c/SCNet"
+    },
+    {
+      "kind": "git",
+      "tool": "demucs",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/facebookresearch/demucs.git /tmp/advrev/c/demucs"
+    },
+    {
+      "kind": "git",
+      "tool": "SongFormer",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/ASLP-lab/SongFormer.git /tmp/advrev/c/SongFormer"
+    },
+    {
+      "kind": "git",
+      "tool": "all-in-one",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/mir-aidj/all-in-one.git /tmp/advrev/c/all-in-one"
+    },
+    {
+      "kind": "git",
+      "tool": "beat_this",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/CPJKU/beat_this.git /tmp/advrev/c/beat_this"
+    },
+    {
+      "kind": "git",
+      "tool": "MOSS-Music",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/OpenMOSS/MOSS-Music.git /tmp/advrev/c/MOSS-Music"
+    },
+    {
+      "kind": "git",
+      "tool": "Step-Audio2",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/stepfun-ai/Step-Audio2.git /tmp/advrev/c/Step-Audio2"
+    },
+    {
+      "kind": "git",
+      "tool": "audio-flamingo",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/NVIDIA/audio-flamingo.git /tmp/advrev/c/audio-flamingo"
+    },
+    {
+      "kind": "git",
+      "tool": "FxNorm-automix",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/sony/FxNorm-automix.git /tmp/advrev/c/FxNorm-automix"
+    },
+    {
+      "kind": "git",
+      "tool": "MiMo-Audio",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/XiaomiMiMo/MiMo-Audio.git /tmp/advrev/c/MiMo-Audio"
+    },
+    {
+      "kind": "git",
+      "tool": "st-ito",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/csteinmetz1/st-ito.git /tmp/advrev/c/st-ito"
+    },
+    {
+      "kind": "git",
+      "tool": "MOSS-Audio",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/OpenMOSS/MOSS-Audio.git /tmp/advrev/c/MOSS-Audio"
+    },
+    {
+      "kind": "git",
+      "tool": "dasp-pytorch",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/csteinmetz1/dasp-pytorch.git /tmp/advrev/c/dasp-pytorch"
+    },
+    {
+      "kind": "git",
+      "tool": "stemfx",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/barry-mir/stemfx.git /tmp/advrev/c/stemfx"
+    },
+    {
+      "kind": "git",
+      "tool": "Diff-MST",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/sai-soum/Diff-MST.git /tmp/advrev/c/Diff-MST"
+    },
+    {
+      "kind": "git",
+      "tool": "LLM2Fx",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/SonyResearch/LLM2Fx.git /tmp/advrev/c/LLM2Fx"
+    },
+    {
+      "kind": "git",
+      "tool": "Diff2Mix",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/zys711/Diff2Mix.git /tmp/advrev/c/Diff2Mix"
+    },
+    {
+      "kind": "git",
+      "tool": "MEGAMI",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/SonyResearch/MEGAMI.git /tmp/advrev/c/MEGAMI"
+    },
+    {
+      "kind": "git",
+      "tool": "Step-Audio-R1",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/stepfun-ai/Step-Audio-R1.git /tmp/advrev/c/Step-Audio-R1"
+    },
+    {
+      "kind": "git",
+      "tool": "text2fx",
+      "status": "dry",
+      "message": "git clone --depth 1 https://github.com/anniejchu/text2fx.git /tmp/advrev/c/text2fx"
+    }
+  ]
+}

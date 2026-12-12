@@ -1,0 +1,10 @@
+2026-12-09 15:48:31 ET	create	split	fake2ad3e8ab	NVIDIA RTX A6000	COMMUNITY	$0.33/h
+2026-12-09 15:48:34 ET	create	mix	fake5ee934e6	NVIDIA RTX A6000	COMMUNITY	$0.33/h
+2026-12-09 15:48:37 ET	create	listen-a	fake3992038e	NVIDIA RTX A6000	COMMUNITY	$0.33/h
+2026-12-09 15:48:40 ET	create	listen-b	fake74f091c2	NVIDIA RTX A6000	COMMUNITY	$0.33/h
+2026-12-09 15:48:43 ET	create	r11	fakeb8263614	NVIDIA A100 80GB PCIe	COMMUNITY	$1.19/h
+2026-12-09 15:49:18 ET	terminate	listen-a	fake3992038e	0.7 min	$0.00	finished	verified=yes
+2026-12-09 15:49:21 ET	terminate	listen-b	fake74f091c2	0.7 min	$0.00	finished	verified=yes
+2026-12-09 15:49:24 ET	terminate	r11	fakeb8263614	0.7 min	$0.01	finished	verified=yes
+2026-12-09 15:53:07 ET	terminate	mix	fake5ee934e6	4.5 min	$0.03	finished	verified=yes
+2026-12-09 15:59:41 ET	terminate	split	fake2ad3e8ab	11.2 min	$0.06	finished	verified=yes

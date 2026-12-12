@@ -1,0 +1,27 @@
+You are listening to one song (the audio is attached; it is {DURATION} long). A musician will copy your settings into Soundtrap, an online recording app. Listen to the whole song before answering.
+
+Measurements taken from this exact file by software (trust these numbers; do not guess different ones):
+{MEASUREMENTS}
+
+What to do:
+1. Say what you actually heard, with times as mm:ss. Every claim needs a time and a part (lead vocal, backing vocals, bass, drums, keys, guitar, synth, other).
+2. For each part, say whether its level is too loud, about right, or too quiet compared with the rest, and give the evidence (what happens, and when).
+3. List concrete problems: places where words are hard to make out, a part covers another part, a part jumps out, or the level changes suddenly. Describe what happens in plain words (for example "lead vocal words at 01:12-01:20 are hard to make out because the guitar is as loud as the voice"). Do not use taste or tone words such as warm, bright, muddy, harsh, crisp, airy, punchy or dull; say what happens instead.
+4. For every problem give a fix using only these Soundtrap controls, with numbers:
+   - volume: change in dB (for example -2.5)
+   - pan: -100 (full left) to +100 (full right)
+   - visual_eq: up to 5 bands, each {"frequency_hz", "gain_db" (typically -24 to +24), "q" (typically 0.1 to 10)}
+   - dynamics_compressor: {"threshold_db" (typically -60 to 0), "ratio" (typically 1 to 20), "attack_ms", "release_ms", "knee_db"}
+   - reverb: {"amount_percent" 0-100}
+5. Fill "text2fx_prompts" with up to 2 short phrases (3-8 words) describing the change the whole mix needs, and "llm2fx_descriptors" with one word per part describing the target result. These two fields are read only by other software (an automatic equalizer search), never by a person, so ordinary audio-engineering words are fine there and only there.
+
+Answer with ONE JSON object and nothing else, exactly in this shape:
+{
+  "heard": {"approx_length_seconds": 0, "has_singing": true, "first_sung_words": "", "sections_heard": [{"start": "mm:ss", "end": "mm:ss", "what": ""}]},
+  "parts": [{"part": "", "level": "too loud | about right | too quiet", "evidence": ""}],
+  "problems": [{"start": "mm:ss", "end": "mm:ss", "part": "", "what_happens": "", "fix": {"track": "", "control": "volume | pan | visual_eq | dynamics_compressor | reverb", "setting": {}}}],
+  "soundtrap_settings": {"tracks": [{"track": "lead_vocal | backing_vocals | bass | drums | other | full_mix", "volume_change_db": 0, "pan": null, "visual_eq": [], "dynamics_compressor": null, "reverb": null}]},
+  "text2fx_prompts": [""],
+  "llm2fx_descriptors": {"vocals": "", "bass": "", "drums": "", "other": ""},
+  "confidence": 0.0
+}

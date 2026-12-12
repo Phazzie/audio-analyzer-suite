@@ -1,0 +1,1667 @@
+# Audio bake-off manifest. Canonical machine-readable copy is manifest.json.
+# Sizes are decimal GB (1e9 bytes), measured 2026-11-22 unless noted.
+# Placeholders in run_command: $SONG $OUT $MODEL_ROOT $CODE_ROOT $VENV $REF $SONG_DIR $SONG_OUT
+name: audio-bakeoff
+created: 2026-11-22
+timezone: America/New_York
+page_canvas_id: 6d505da2-a9e0-44a9-b0a8-9c4803d70ab5
+excludes:
+  - id: qwen38-flash
+    reason: Excluded by request (all Qwen models).
+  - id: qwen35-plus
+    reason: Excluded by request (all Qwen models).
+  - id: qwen3-omni
+    reason: Excluded by request (all Qwen models).
+  - id: qwen25-omni
+    reason: Excluded by request (all Qwen models).
+  - id: soundtrap-split
+    reason: Excluded by request (cannot run on a pod).
+size_unit: decimal_GB (1e9 bytes)
+python_default: 3.11
+cuda_default: 12.4
+torch_default: cu124 wheels via uv
+model_root_default: /runpod-volume/models
+code_root_default: /runpod-volume/code
+venv_root_default: /runpod-volume/venvs
+out_root_default: /runpod-volume/out
+unique_default_download_gb_measured: 396.02
+unique_download_notes: Sum of default (non-optional) weight sizes that were actually measured. Google Drive / first-run / missing-URL items are not included. Voxtral and Audio Flamingo 3 are counted once (no duplicate formats). Kimi detokenizer is excluded by default.
+unmeasured_default_weights:
+  - SCNet official checkpoint (Google Drive)
+  - config.yaml
+  - allin1 pretrained models (auto-download on first run)
+  - final0 Lightning checkpoint (auto-download)
+  - AFx-Rep embedding model (auto-download via load_param_model)
+  - official inference checkpoint
+  - LLM2Fx datasets/tools (HF collection)
+largest_model:
+  id: step-r1
+  tied_with: step-r11
+  unique_bf16_weights_gb: 66.974
+  note: Not Voxtral. Voxtral Small 24B unique full-precision weights are 48.52 GB.
+tools:
+  - id: bs-roformer
+    name: BS-RoFormer (audio-separator)
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/nomadkaraoke/python-audio-separator"
+    hf_id: null
+    weights:
+      - name: model_bs_roformer_ep_317_sdr_12.9755.ckpt
+        source: github_release
+        url: "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/model_bs_roformer_ep_317_sdr_12.9755.ckpt"
+        size_gb: 0.639
+        size_source: github_release_asset_2026-11-22
+        dest: audio-separator/model_bs_roformer_ep_317_sdr_12.9755.ckpt
+      - name: model_bs_roformer_ep_317_sdr_12.9755.yaml
+        source: github_release
+        url: "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/model_bs_roformer_ep_317_sdr_12.9755.yaml"
+        size_gb: null
+        size_source: "tiny config, size not measured separately"
+        dest: audio-separator/model_bs_roformer_ep_317_sdr_12.9755.yaml
+        optional: true
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels)
+    deps:
+      - "\"audio-separator[gpu]\""
+    venv: split
+    special_setup:
+      - ffmpeg
+      - "pip package audio-separator[gpu]"
+      - pre-place weights in --model_file_dir so the first run does not download again
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated (no official 4-minute figure published)
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: Not a language model; no 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/audio-separator\" \"$SONG\" --model_filename model_bs_roformer_ep_317_sdr_12.9755.ckpt --model_file_dir \"$MODEL_ROOT/audio-separator\" --output_dir \"$OUT\""
+    notes: Default vocal/instrument split model used by the audio-separator project.
+  - id: mel-roformer
+    name: Mel-Band RoFormer vocals
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/nomadkaraoke/python-audio-separator"
+    hf_id: null
+    weights:
+      - name: vocals_mel_band_roformer.ckpt
+        source: github_release
+        url: "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/vocals_mel_band_roformer.ckpt"
+        size_gb: 0.913
+        size_source: github_release_asset_2026-11-22
+        dest: audio-separator/vocals_mel_band_roformer.ckpt
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels)
+    deps:
+      - "\"audio-separator[gpu]\""
+    venv: split
+    special_setup:
+      - Same venv as bs-roformer
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/audio-separator\" \"$SONG\" --model_filename vocals_mel_band_roformer.ckpt --model_file_dir \"$MODEL_ROOT/audio-separator\" --output_dir \"$OUT\""
+  - id: karaoke
+    name: Karaoke Mel-Band RoFormer
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/nomadkaraoke/python-audio-separator"
+    hf_id: null
+    weights:
+      - name: mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt
+        source: github_release
+        url: "https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt"
+        size_gb: 0.913
+        size_source: github_release_asset_2026-11-22
+        dest: audio-separator/mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels)
+    deps:
+      - "\"audio-separator[gpu]\""
+    venv: split
+    special_setup:
+      - Same venv as bs-roformer
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/audio-separator\" \"$SONG\" --model_filename mel_band_roformer_karaoke_aufr33_viperx_sdr_10.1956.ckpt --model_file_dir \"$MODEL_ROOT/audio-separator\" --output_dir \"$OUT\""
+  - id: htdemucs-4
+    name: Demucs Hybrid Transformer 4-part
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/facebookresearch/demucs"
+    hf_id: null
+    weights:
+      - name: 955717e8-8726e21a.th
+        source: http
+        url: "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th"
+        size_gb: 0.084
+        size_source: "HTTP Content-Length, 200, 2026-11-22"
+        dest: demucs/hybrid_transformer/955717e8-8726e21a.th
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels)
+    deps:
+      - demucs
+    venv: split
+    special_setup:
+      - ffmpeg
+      - "Place file under TORCH_HOME or $MODEL_ROOT/demucs and set DEMUCS_MODEL_DIR / TORCH_HOME so demucs does not re-download. Official map: demucs/remote/htdemucs.yaml points at hash 955717e8."
+    peak_memory_4min: 3-6 GB estimated
+    peak_memory_source: estimated (no official 4-minute figure published)
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "TORCH_HOME=\"$MODEL_ROOT/torch\" \"$VENV/bin/demucs\" -n htdemucs --out \"$OUT\" \"$SONG\""
+    notes: Confirmed official 4-part model file via facebookresearch/demucs demucs/remote/htdemucs.yaml.
+  - id: htdemucs-6
+    name: Demucs Hybrid Transformer 6-part
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/facebookresearch/demucs"
+    hf_id: null
+    weights:
+      - name: 5c90dfd2-34c22ccb.th
+        source: http
+        url: "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/5c90dfd2-34c22ccb.th"
+        size_gb: 0.055
+        size_source: "HTTP Content-Length, 200, 2026-11-22"
+        dest: demucs/hybrid_transformer/5c90dfd2-34c22ccb.th
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels)
+    deps:
+      - demucs
+    venv: split
+    special_setup:
+      - "Same as htdemucs-4. Official map: demucs/remote/htdemucs_6s.yaml points at hash 5c90dfd2."
+    peak_memory_4min: 3-6 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "TORCH_HOME=\"$MODEL_ROOT/torch\" \"$VENV/bin/demucs\" -n htdemucs_6s --out \"$OUT\" \"$SONG\""
+  - id: scnet
+    name: SCNet
+    group: split
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/starrytong/SCNet"
+    hf_id: null
+    weights:
+      - name: SCNet official checkpoint (Google Drive)
+        source: gdown
+        url: "https://drive.google.com/file/d/1CdEIIqsoRfHn1SJ7rccPfyYioW3BlXcW/view"
+        drive_id: 1CdEIIqsoRfHn1SJ7rccPfyYioW3BlXcW
+        size_gb: null
+        size_source: not published as a direct file size; official weights are on Google Drive
+        dest: scnet/checkpoint.th
+      - name: SCNet-large (Google Drive)
+        source: gdown
+        url: "https://drive.google.com/file/d/1s7QvQwn8ag9oVstGDBQ6KZvacJkvyK7t/view"
+        drive_id: 1s7QvQwn8ag9oVstGDBQ6KZvacJkvyK7t
+        size_gb: null
+        size_source: not published as a direct file size
+        dest: scnet/scnet-large.th
+        optional: true
+      - name: config.yaml
+        source: gdown
+        url: "https://drive.google.com/file/d/1qxK7SZx6-Gsp1s3wCrj98X7--UcI4O3K/view"
+        drive_id: 1qxK7SZx6-Gsp1s3wCrj98X7--UcI4O3K
+        size_gb: null
+        size_source: tiny config
+        dest: scnet/config.yaml
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.3
+    deps:
+      - "git+https://github.com/starrytong/SCNet.git"
+      - gdown
+    venv: split-scnet
+    special_setup:
+      - "Official weights are on Google Drive, not Hugging Face. Needs gdown. Inference: python -m scnet.inference --input_dir ... --output_dir ... --checkpoint_path ..."
+    peak_memory_4min: 4-10 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" -m scnet.inference --input_dir \"$SONG_DIR\" --output_dir \"$OUT\" --checkpoint_path \"$MODEL_ROOT/scnet/checkpoint.th\""
+    notes: Not in the audio-separator model-configs release (checked 2026-11-22). Official repo is starrytong/SCNet.
+  - id: moises-light
+    name: Moises-Light
+    group: split
+    tier: light
+    runnable: false
+    status: no_official_weights
+    repo: "https://github.com/crlandsc/moises-light"
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - Paper is arXiv 2510.06785. crlandsc/moises-light is an unofficial architecture-only repo with no paper checkpoints.
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP moises-light: no official weights' && exit 2"
+    notes: Cannot run. No official weights were released.
+  - id: sam-audio
+    name: SAM-Audio large
+    group: split
+    tier: heavy
+    runnable: true
+    status: gated
+    repo: "https://github.com/facebookresearch/sam-audio"
+    hf_id: facebook/sam-audio-large
+    gated: manual
+    weights:
+      - name: checkpoint.pt
+        source: hf
+        repo_id: facebook/sam-audio-large
+        size_gb: 14.861
+        size_source: "HF tree API 2026-11-22, 14861356211 bytes"
+        dest: hf/facebook/sam-audio-large
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4
+    deps:
+      - "git+https://github.com/facebookresearch/sam-audio.git"
+    venv: split-sam
+    special_setup:
+      - Gated model (manual acceptance on Hugging Face). This bake-off HF token could read the model card (HTTP 200). A fresh pod login may still need to accept the terms. git clone facebookresearch/sam-audio. Also facebook/sam-audio-small 5.101 GB and facebook/sam-audio-base 7.725 GB exist; this bake-off uses large as on the Page.
+    peak_memory_4min: 18-24 GB estimated
+    peak_memory_source: estimated (14.861 GB weights plus activations)
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: "Custom checkpoint, not a standard bitsandbytes language-model load."
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/facebookresearch_sam-audio/scripts_or_pkg_cli\"  # see tools/run_sam_audio.py"
+    notes: Runner uses tools/run_sam_audio.py which calls the installed sam-audio package.
+  - id: audiosep
+    name: AudioSep
+    group: split
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/Audio-AGI/AudioSep"
+    hf_id: null
+    weights:
+      - name: audiosep_base_4M_steps.ckpt
+        source: hf_space
+        url: "https://huggingface.co/spaces/Audio-AGI/AudioSep/resolve/main/checkpoint/audiosep_base_4M_steps.ckpt"
+        size_gb: 1.265
+        size_source: Hugging Face Space file listing 2026-11-22
+        dest: audiosep/audiosep_base_4M_steps.ckpt
+      - name: music_speech_audioset_epoch_15_esc_89.98.pt
+        source: hf_space
+        url: "https://huggingface.co/spaces/Audio-AGI/AudioSep/resolve/main/checkpoint/music_speech_audioset_epoch_15_esc_89.98.pt"
+        size_gb: 2.352
+        size_source: Hugging Face Space file listing 2026-11-22
+        dest: audiosep/music_speech_audioset_epoch_15_esc_89.98.pt
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/Audio-AGI/AudioSep.git"
+    venv: split-audiosep
+    special_setup:
+      - "There is no HF model repo (Audio-AGI/AudioSep as a model 404). Weights live on the Hugging Face Space. Needs a text query like 'vocals' or 'drums'. ffmpeg. Clone the GitHub repo."
+    peak_memory_4min: 6-10 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_audiosep.py\" --song \"$SONG\" --out \"$OUT\" --ckpt \"$MODEL_ROOT/audiosep/audiosep_base_4M_steps.ckpt\" --clap \"$MODEL_ROOT/audiosep/music_speech_audioset_epoch_15_esc_89.98.pt\""
+    notes: "Query-based splitter. Runner will request vocals, drums, bass, and other as separate queries."
+  - id: banquet
+    name: Banquet (query-bandit)
+    group: split
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/kwatcharasupat/query-bandit"
+    hf_id: null
+    weights:
+      - name: ev-pre-aug.ckpt
+        source: zenodo
+        url: "https://zenodo.org/api/records/13694558/files/ev-pre-aug.ckpt/content"
+        size_gb: 0.645
+        size_source: "Zenodo record 13694558, 2026-11-22"
+        dest: banquet/ev-pre-aug.ckpt
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/kwatcharasupat/query-bandit.git"
+    venv: split-banquet
+    special_setup:
+      - "Weights on Zenodo record 13694558. Official README says if unsure, use ev-pre-aug.ckpt. Needs a short (about 10 second) query clip of the sound you want pulled out. The runner will cut a 10-second mid-song vocal-ish query from the same song if you do not pass --query."
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/query-bandit/path_from_readme\" --ckpt_path \"$MODEL_ROOT/banquet/ev-pre-aug.ckpt\"  # see tools/run_banquet.py"
+    notes: Paper arXiv 2406.18747. Runner wraps the repo inference script.
+  - id: allin1
+    name: All-In-One music analyzer
+    group: measure
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/mir-aidj/all-in-one"
+    hf_id: null
+    weights:
+      - name: allin1 pretrained models (auto-download on first run)
+        source: first_run
+        url: null
+        size_gb: null
+        size_source: not listed as a single official size; package downloads its own checkpoints on first use
+        dest: allin1/
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - allin1
+      - "git+https://github.com/CPJKU/madmom"
+    venv: measure-allin1
+    special_setup:
+      - "Awkward: may need NATTEN (custom build) on Linux. Uses Demucs internally to read songs, so Demucs weights should already be in TORCH_HOME. pip package name is allin1."
+    peak_memory_4min: 4-8 GB estimated (includes an internal Demucs pass)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "TORCH_HOME=\"$MODEL_ROOT/torch\" \"$VENV/bin/allin1\" \"$SONG\" --out-dir \"$OUT\""
+  - id: songformer
+    name: SongFormer
+    group: measure
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/ASLP-lab/SongFormer"
+    hf_id: ASLP-lab/SongFormer
+    weights:
+      - name: model.safetensors + SongFormer.safetensors/pt
+        source: hf
+        repo_id: ASLP-lab/SongFormer
+        size_gb: 2.964
+        size_source: "HF tree API 2026-11-22, weight files 2.755+0.104+0.104 GB"
+        dest: hf/ASLP-lab/SongFormer
+      - name: MusicFM / MuQ helper weights
+        source: first_run
+        url: "https://github.com/ASLP-lab/SongFormer (fetch_pretrained.py / submodules)"
+        size_gb: null
+        size_source: "not fully measured in this pass; fetched by the project's script"
+        dest: songformer-helpers/
+        optional: true
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/ASLP-lab/SongFormer.git"
+    venv: measure-songformer
+    special_setup:
+      - "Input is 24 kHz. Needs MusicFM/MuQ helper weights via the project's fetch_pretrained.py. Clone ASLP-lab/SongFormer."
+    peak_memory_4min: 6-12 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No official 8-bit/4-bit path documented.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_songformer.py\" --song \"$SONG\" --out \"$OUT\" --weights \"$MODEL_ROOT/hf/ASLP-lab/SongFormer\""
+  - id: beat-this
+    name: Beat This!
+    group: measure
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/CPJKU/beat_this"
+    hf_id: null
+    weights:
+      - name: final0 Lightning checkpoint (auto-download)
+        source: first_run
+        url: "https://cloud.cp.jku.at/index.php/s/7ik4RrBKTS273gp"
+        size_gb: null
+        size_source: hosted on a university Nextcloud; official size not listed as a single number; the package downloads final0 automatically
+        dest: beat_this/
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.0
+    deps:
+      - "https://github.com/CPJKU/beat_this/archive/main.zip"
+    venv: measure
+    special_setup:
+      - Models auto-download from cloud.cp.jku.at. Default checkpoint name is final0. Optional DBN post-step needs madmom from GitHub.
+    peak_memory_4min: 2-4 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" -m beat_this.cli \"$SONG\" --output \"$OUT/beats.txt\"  # see tools/run_beat_this.py"
+  - id: pyloudnorm
+    name: pyloudnorm loudness meter
+    group: measure
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/csteinmetz1/pyloudnorm"
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps:
+      - pyloudnorm
+      - soundfile
+      - numpy
+    venv: measure
+    special_setup:
+      - "CPU only, no weights."
+    peak_memory_4min: under 1 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_pyloudnorm.py\" --song \"$SONG\" --out \"$OUT\""
+  - id: librosa
+    name: librosa basic measurements
+    group: measure
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/librosa/librosa"
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps:
+      - librosa
+      - soundfile
+      - numpy
+    venv: measure
+    special_setup:
+      - "CPU only, no weights."
+    peak_memory_4min: under 2 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_librosa.py\" --song \"$SONG\" --out \"$OUT\""
+  - id: essentia
+    name: Essentia
+    group: measure
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/MTG/essentia"
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps:
+      - essentia
+    venv: measure-essentia
+    special_setup:
+      - Often needs its own venv. The pip wheel can fail on newer Python. Prefer Python 3.11. Optional TensorFlow models are not required for basic loudness/rhythm numbers.
+    peak_memory_4min: under 2 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_essentia.py\" --song \"$SONG\" --out \"$OUT\""
+  - id: band-mask
+    name: Band-mask (custom)
+    group: measure
+    tier: light
+    runnable: true
+    status: ok
+    repo: null
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps:
+      - numpy
+      - soundfile
+    venv: measure
+    special_setup:
+      - "No official model. A small custom script is included at tools/band_mask.py. Measures how much energy sits in low, mid, and high ranges."
+    peak_memory_4min: under 1 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/band_mask.py\" --song \"$SONG\" --out \"$OUT\""
+  - id: music-flamingo
+    name: Music Flamingo
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/nvidia/music-flamingo-2601-hf"
+    hf_id: nvidia/music-flamingo-2601-hf
+    gated: null
+    weights:
+      - name: nvidia/music-flamingo-2601-hf
+        source: hf
+        repo_id: nvidia/music-flamingo-2601-hf
+        size_gb: 16.547
+        weight_gb: 16.535
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/nvidia/music-flamingo-2601-hf
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-nvidia
+    special_setup:
+      - Official Transformers-style repo nvidia/music-flamingo-2601-hf. Single model.safetensors 16.535 GB.
+    peak_memory_4min: 20-24 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory via bitsandbytes; not officially documented for this audio model. Treat as untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool music-flamingo --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/nvidia/music-flamingo-2601-hf\""
+    notes: ""
+  - id: af-next
+    name: Audio Flamingo Next
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/nvidia/audio-flamingo-next-hf"
+    hf_id: nvidia/audio-flamingo-next-hf
+    gated: null
+    weights:
+      - name: nvidia/audio-flamingo-next-hf
+        source: hf
+        repo_id: nvidia/audio-flamingo-next-hf
+        size_gb: 16.546
+        weight_gb: 16.535
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/nvidia/audio-flamingo-next-hf
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-nvidia
+    special_setup:
+      - Instruct weights only for this bake-off. Think/captioner variants exist on Hugging Face and were not pre-downloaded.
+    peak_memory_4min: 20-24 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory via bitsandbytes; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool af-next --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/nvidia/audio-flamingo-next-hf\""
+    notes: ""
+  - id: af3
+    name: Audio Flamingo 3
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/nvidia/audio-flamingo-3-hf"
+    hf_id: nvidia/audio-flamingo-3-hf
+    gated: null
+    weights:
+      - name: nvidia/audio-flamingo-3-hf
+        source: hf
+        repo_id: nvidia/audio-flamingo-3-hf
+        size_gb: 16.547
+        weight_gb: 16.535
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/nvidia/audio-flamingo-3-hf
+        exclude:
+          - model-00001-of-00004.safetensors
+          - model-00002-of-00004.safetensors
+          - model-00003-of-00004.safetensors
+          - model-00004-of-00004.safetensors
+          - think/*
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-nvidia
+    special_setup:
+      - "IMPORTANT: the repo contains BOTH a single model.safetensors (16.535 GB) AND sharded copies that add another ~16.534 GB, plus optional think/ adapters (~1.41 GB). Download only the single model.safetensors plus tokenizer/config. Official Transformers id is nvidia/audio-flamingo-3-hf (nvidia/audio-flamingo-3 also exists)."
+    peak_memory_4min: 20-24 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory via bitsandbytes; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool af3 --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/nvidia/audio-flamingo-3-hf\""
+    notes: Tree total is 34.496 GB if you download everything. Unique instruct weights are 16.535 GB.
+  - id: moss-music
+    name: MOSS-Music 8B Instruct
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/OpenMOSS-Team/MOSS-Music-8B-Instruct"
+    hf_id: OpenMOSS-Team/MOSS-Music-8B-Instruct
+    gated: null
+    weights:
+      - name: OpenMOSS-Team/MOSS-Music-8B-Instruct
+        source: hf
+        repo_id: OpenMOSS-Team/MOSS-Music-8B-Instruct
+        size_gb: 18.119
+        weight_gb: 18.105
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/OpenMOSS-Team/MOSS-Music-8B-Instruct
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-moss
+    special_setup:
+      - Use the official OpenMOSS/MOSS-Music GitHub repo if the Transformers path is not enough. Clone code into $CODE_ROOT.
+    peak_memory_4min: 22-28 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory via bitsandbytes; untested on this custom stack.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool moss-music --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/OpenMOSS-Team/MOSS-Music-8B-Instruct\""
+    notes: ""
+  - id: moss-audio
+    name: MOSS-Audio 8B Thinking
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/OpenMOSS-Team/MOSS-Audio-8B-Thinking"
+    hf_id: OpenMOSS-Team/MOSS-Audio-8B-Thinking
+    gated: null
+    weights:
+      - name: OpenMOSS-Team/MOSS-Audio-8B-Thinking
+        source: hf
+        repo_id: OpenMOSS-Team/MOSS-Audio-8B-Thinking
+        size_gb: 18.118
+        weight_gb: 18.105
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/OpenMOSS-Team/MOSS-Audio-8B-Thinking
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-moss
+    special_setup:
+      - Use OpenMOSS/MOSS-Audio GitHub if needed. Thinking models can be slower.
+    peak_memory_4min: 22-28 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory via bitsandbytes; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool moss-audio --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/OpenMOSS-Team/MOSS-Audio-8B-Thinking\""
+    notes: ""
+  - id: step-r1
+    name: Step-Audio-R1
+    group: listen
+    tier: heavy
+    runnable: true
+    status: gated
+    repo: "https://huggingface.co/stepfun-ai/Step-Audio-R1"
+    hf_id: stepfun-ai/Step-Audio-R1
+    gated: auto
+    weights:
+      - name: stepfun-ai/Step-Audio-R1
+        source: hf
+        repo_id: stepfun-ai/Step-Audio-R1
+        size_gb: 66.988
+        weight_gb: 66.974
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/stepfun-ai/Step-Audio-R1
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-step-r1
+    special_setup:
+      - "Gated (auto). This token could read the model card (HTTP 200). Clone https://github.com/stepfun-ai/Step-Audio-R1. This is the biggest model in the set: 33B-class, 66.974 GB unique full-precision weights. Custom code, not a plain Transformers drop-in."
+    peak_memory_4min: "72-80 GB estimated at full precision; an 80 GB card is tight, 96 GB is comfortable"
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: "No official 8-bit or 4-bit release found. Rough weight math only: ~33-34 GB at 8-bit, ~17 GB at 4-bit. Runtime peak higher. Untested on this custom code \u2014 do not assume it works."
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool step-r1 --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/stepfun-ai/Step-Audio-R1\""
+    notes: Bigger than Voxtral Small 24B. Unique full-precision weights 66.974 GB.
+  - id: step-r11
+    name: Step-Audio-R1.1
+    group: listen
+    tier: heavy
+    runnable: true
+    status: gated
+    repo: "https://huggingface.co/stepfun-ai/Step-Audio-R1.1"
+    hf_id: stepfun-ai/Step-Audio-R1.1
+    gated: auto
+    weights:
+      - name: stepfun-ai/Step-Audio-R1.1
+        source: hf
+        repo_id: stepfun-ai/Step-Audio-R1.1
+        size_gb: 66.988
+        weight_gb: 66.974
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/stepfun-ai/Step-Audio-R1.1
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-step-r1
+    special_setup:
+      - Same listed file sizes as R1. Treat as a separate checkpoint unless a SHA comparison later proves they are identical. Same gated/custom-code notes as R1.
+    peak_memory_4min: "72-80 GB estimated at full precision; 80 GB tight, 96 GB comfortable"
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: "Same as Step-Audio-R1: no official 8-bit/4-bit release found; estimates untested."
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool step-r11 --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/stepfun-ai/Step-Audio-R1.1\""
+    notes: Listed sizes match R1 (66.974 GB weights). Downloaded separately.
+  - id: step-mini
+    name: Step-Audio-2-mini
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/stepfun-ai/Step-Audio-2-mini"
+    hf_id: stepfun-ai/Step-Audio-2-mini
+    gated: null
+    weights:
+      - name: stepfun-ai/Step-Audio-2-mini
+        source: hf
+        repo_id: stepfun-ai/Step-Audio-2-mini
+        size_gb: 17.884
+        weight_gb: 17.862
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/stepfun-ai/Step-Audio-2-mini
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-step2
+    special_setup:
+      - "Official install: Python >= 3.10, PyTorch >= 2.3 cu121, transformers==4.49.0 (pin \u2014 this is why it has its own venv), torchaudio, librosa, onnxruntime, s3tokenizer, diffusers, hyperpyyaml. Clone https://github.com/stepfun-ai/Step-Audio2.git. Includes token2wav ONNX (~0.496 GB) plus other token2wav files. Step-Audio-2-mini-Think also exists; Step-Audio-2-mini-Instruct returned 404."
+    peak_memory_4min: 22-28 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: No official 8-bit/4-bit path documented; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool step-mini --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/stepfun-ai/Step-Audio-2-mini\""
+    notes: transformers==4.49.0 must stay isolated from newer Gemma/NVIDIA installs.
+  - id: kimi-audio
+    name: Kimi-Audio 7B Instruct
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/moonshotai/Kimi-Audio-7B-Instruct"
+    hf_id: moonshotai/Kimi-Audio-7B-Instruct
+    weights:
+      - name: moonshotai/Kimi-Audio-7B-Instruct without audio_detokenizer
+        source: hf
+        repo_id: moonshotai/Kimi-Audio-7B-Instruct
+        size_gb: 19.532
+        weight_gb: 19.532
+        size_source: "HF tree API 2026-11-22: repo total 38.541 GB minus audio_detokenizer/model.pt 19.009 GB"
+        dest: hf/moonshotai/Kimi-Audio-7B-Instruct
+        exclude:
+          - audio_detokenizer/*
+      - name: "audio_detokenizer/model.pt (optional, not needed for text-only listening)"
+        source: hf
+        repo_id: moonshotai/Kimi-Audio-7B-Instruct
+        size_gb: 19.009
+        size_source: HF tree API 2026-11-22
+        dest: hf/moonshotai/Kimi-Audio-7B-Instruct
+        include_only:
+          - audio_detokenizer/*
+        optional: true
+        default_skip: true
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+    venv: listen-kimi
+    special_setup:
+      - "For text-only listening reports, skip the 19.009 GB audio_detokenizer. Pass --with-kimi-detokenizer on the download script only if you need the model to speak audio back."
+    peak_memory_4min: 24-32 GB estimated at full precision (without detokenizer)
+    peak_memory_source: estimated
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool kimi-audio --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/moonshotai/Kimi-Audio-7B-Instruct\""
+    notes: Default download skips the detokenizer and saves ~19 GB.
+  - id: minicpm-o45
+    name: MiniCPM-o 4.5
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+    hf_id: openbmb/MiniCPM-o-4_5
+    gated: null
+    weights:
+      - name: openbmb/MiniCPM-o-4_5
+        source: hf
+        repo_id: openbmb/MiniCPM-o-4_5
+        size_gb: 20.034
+        weight_gb: 19.975
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/openbmb/MiniCPM-o-4_5
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-minicpm
+    special_setup:
+      - Custom MiniCPM code. May need the official OpenBMB package and trust_remote_code. Includes token2wav assets if you want spoken output; still download the full repo (20.034 GB) because those files are mixed in.
+    peak_memory_4min: 24-32 GB estimated at full precision
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool minicpm-o45 --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/openbmb/MiniCPM-o-4_5\""
+    notes: ""
+  - id: mimo-audio
+    name: MiMo-Audio 7B Instruct
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://github.com/XiaomiMiMo/MiMo-Audio"
+    hf_id: XiaomiMiMo/MiMo-Audio-7B-Instruct
+    weights:
+      - name: XiaomiMiMo/MiMo-Audio-7B-Instruct
+        source: hf
+        repo_id: XiaomiMiMo/MiMo-Audio-7B-Instruct
+        size_gb: 16.053
+        weight_gb: 16.037
+        size_source: HF tree API 2026-11-22
+        dest: hf/XiaomiMiMo/MiMo-Audio-7B-Instruct
+      - name: XiaomiMiMo/MiMo-Audio-Tokenizer
+        source: hf
+        repo_id: XiaomiMiMo/MiMo-Audio-Tokenizer
+        size_gb: 3.907
+        weight_gb: 3.907
+        size_source: HF tree API 2026-11-22
+        dest: hf/XiaomiMiMo/MiMo-Audio-Tokenizer
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4
+    deps:
+      - "git+https://github.com/XiaomiMiMo/MiMo-Audio.git"
+    venv: listen-mimo
+    special_setup:
+      - "Requires a second HF repo: XiaomiMiMo/MiMo-Audio-Tokenizer (3.907 GB). Clone XiaomiMiMo/MiMo-Audio."
+    peak_memory_4min: 24-32 GB estimated at full precision (model + tokenizer)
+    peak_memory_source: estimated
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: Possible in theory; untested.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool mimo-audio --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/XiaomiMiMo/MiMo-Audio-7B-Instruct\" --tokenizer \"$MODEL_ROOT/hf/XiaomiMiMo/MiMo-Audio-Tokenizer\""
+  - id: gemma4
+    name: Gemma 4 12B Instruct
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/google/gemma-4-12B-it"
+    hf_id: google/gemma-4-12B-it
+    gated: false
+    weights:
+      - name: google/gemma-4-12B-it
+        source: hf
+        repo_id: google/gemma-4-12B-it
+        size_gb: 23.952
+        weight_gb: 23.92
+        size_source: "HF tree API 2026-11-22 (decimal GB, 1e9 bytes)"
+        dest: hf/google/gemma-4-12B-it
+        exclude: null
+        include_only: null
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4 (cu124 wheels); some need 2.6+
+    deps:
+      - transformers
+      - accelerate
+      - torch
+      - torchaudio
+      - soundfile
+      - librosa
+      - sentencepiece
+      - protobuf
+    venv: listen-gemma
+    special_setup:
+      - Official audio window is 30 seconds. The runner will send the first 30 seconds and write that limit into the report. gated=false at check time. Needs a recent transformers. 23.92 GB single file barely fits a 24 GB card; 32 GB is safer.
+    peak_memory_4min: 28-34 GB estimated at full precision for a 30-second clip (weights alone are already 23.92 GB)
+    peak_memory_source: estimated (no official 4-minute peak published)
+    quant_8bit: untested
+    quant_4bit: untested
+    quant_notes: "bitsandbytes 8-bit/4-bit is more plausible here than on the custom 33B stacks, but still not officially quoted for a 4-minute song. Official audio cap remains 30 seconds even if memory is reduced."
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool gemma4 --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/google/gemma-4-12B-it\""
+    notes: Do not assume a full 4-minute listen. Official cap is 30 seconds.
+  - id: gemini
+    name: Gemini (hosted API)
+    group: listen
+    tier: heavy
+    runnable: false
+    status: hosted_api_only
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - "Cannot be self-hosted on a RunPod. Would need a Google API key and a network call, which is outside this pod bake-off."
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP gemini: hosted API, cannot run on a pod' && exit 2"
+  - id: gpt-audio
+    name: GPT audio (hosted API)
+    group: listen
+    tier: heavy
+    runnable: false
+    status: hosted_api_only
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - Cannot be self-hosted on a RunPod.
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP gpt-audio: hosted API, cannot run on a pod' && exit 2"
+  - id: voxtral
+    name: Voxtral Small 24B
+    group: listen
+    tier: heavy
+    runnable: true
+    status: ok
+    repo: "https://huggingface.co/mistralai/Voxtral-Small-24B-2507"
+    hf_id: mistralai/Voxtral-Small-24B-2507
+    gated: false
+    weights:
+      - name: sharded safetensors only (not the duplicate consolidated file)
+        source: hf
+        repo_id: mistralai/Voxtral-Small-24B-2507
+        size_gb: 48.542
+        weight_gb: 48.52
+        size_source: "HF tree API 2026-11-22: unique weights 48.52 GB. Tree total is 97.062 GB because consolidated.safetensors 48.52 GB duplicates the 11 shards."
+        dest: hf/mistralai/Voxtral-Small-24B-2507
+        exclude:
+          - consolidated.safetensors
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4
+    deps:
+      - vllm
+      - transformers
+      - accelerate
+      - mistral-common
+    venv: listen-voxtral
+    special_setup:
+      - "Download shards OR consolidated.safetensors, never both. Prefer shards (Transformers/vLLM default). vLLM is preferred if it installs cleanly; fall back to Transformers. mistralai/Voxtral-Mini-3B-2507 also exists and is much smaller, but the Page lists Small 24B."
+    peak_memory_4min: 54-64 GB estimated at full precision
+    peak_memory_source: estimated (48.52 GB weights plus activations/KV). No official 4-minute figure.
+    quant_8bit: plausible_untested
+    quant_4bit: plausible_untested
+    quant_notes: "More plausible than Step-Audio-R1 because vLLM/Transformers quantization is commonly used on this family. Still untested here. Rough weight math: ~24 GB at 8-bit, ~12 GB at 4-bit; runtime peak higher (estimate 32-40 GB at 8-bit, 18-28 GB at 4-bit)."
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/listen_infer.py\" --tool voxtral --song \"$SONG\" --out \"$OUT\" --model \"$MODEL_ROOT/hf/mistralai/Voxtral-Small-24B-2507\" --prefer-vllm"
+    notes: NOT the biggest model in this set. Step-Audio-R1/R1.1 unique weights are 66.974 GB vs Voxtral 48.52 GB.
+  - id: fxnorm
+    name: FxNorm-automix
+    group: mix
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/sony/FxNorm-automix"
+    hf_id: null
+    weights:
+      - name: ours_S_pretrained current_model_for_mixture.params + net_mixture.dump
+        source: git
+        url: "https://github.com/sony/FxNorm-automix"
+        size_gb: 0.02
+        size_source: "GitHub tree sizes 9938439 + 9965383 bytes, 2026-11-22"
+        dest: code/FxNorm-automix/trainings/results/ours_S_pretrained/
+    python: 3.11
+    cuda: 12.4
+    torch: >=1.13
+    deps:
+      - "git+https://github.com/sony/FxNorm-automix.git"
+      - "git+https://github.com/csteinmetz1/pymixconsole"
+      - "git+https://github.com/csteinmetz1/pyloudnorm"
+      - "git+https://github.com/aubio/aubio"
+    venv: mix-fxnorm
+    special_setup:
+      - "Small pretrained files already live in the git repo (no separate HF download). Official inference script: scripts/inference.sh. Typically wants the song already split into parts (vocals, drums, etc.). Extra git deps: pymixconsole, pyloudnorm, aubio. Last repo push was 2024-03-11, so deps may be old."
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/bash\" \"$CODE_ROOT/FxNorm-automix/scripts/inference.sh\"  # wrapped by tools/run_fxnorm.py"
+  - id: st-ito
+    name: ST-ITO
+    group: mix
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/csteinmetz1/st-ito"
+    hf_id: null
+    weights:
+      - name: AFx-Rep embedding model (auto-download via load_param_model)
+        source: first_run
+        url: null
+        size_gb: null
+        size_source: downloaded by the package; official standalone size not listed in the README
+        dest: st-ito/
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/csteinmetz1/st-ito.git"
+      - "git+https://github.com/csteinmetz1/dasp-pytorch.git"
+    venv: mix-dasp
+    special_setup:
+      - "The official style-transfer command wants a reference mix (--target). It can also use VST plugins, which are a poor fit for a headless pod. The runner will use --effect-type dsp when possible. If no reference file is passed, it will only extract embeddings and mark the run as partial."
+    peak_memory_4min: 4-8 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/st-ito/scripts/run_optim.py\" \"$SONG\" --target \"$REF\" --algorithm es --effect-type dsp --max-iters 25 --metric param"
+    notes: Without a reference song this tool cannot do its main job.
+  - id: dasp
+    name: dasp-pytorch
+    group: mix
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/csteinmetz1/dasp-pytorch"
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.0
+    deps:
+      - "git+https://github.com/csteinmetz1/dasp-pytorch.git"
+      - torchaudio
+      - soundfile
+    venv: mix-dasp
+    special_setup:
+      - "This is an effects library, not a pretrained listening model. The runner applies a documented default chain and writes the knob numbers used. No weights to download."
+    peak_memory_4min: 2-4 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_dasp.py\" --song \"$SONG\" --out \"$OUT\""
+  - id: diff-mst
+    name: Diff-MST
+    group: mix
+    tier: light
+    runnable: true
+    status: awkward
+    repo: "https://github.com/sai-soum/Diff-MST"
+    hf_id: null
+    weights:
+      - name: official inference checkpoint
+        source: unknown
+        url: null
+        size_gb: null
+        size_source: "README tells you to 'update the model checkpoints' but does not publish a direct weight URL. Runner skips if the file is missing."
+        dest: diff-mst/
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/sai-soum/Diff-MST.git"
+    venv: mix-diffmst
+    special_setup:
+      - "Designed around a reference mix style. Public checkpoint URL was not in the README (checked 2026-11-22). pip install -e . from the clone. If you later place a checkpoint at $MODEL_ROOT/diff-mst/checkpoint.ckpt, the runner will use it."
+    peak_memory_4min: 6-12 GB estimated (if a checkpoint is present)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_diffmst.py\" --song \"$SONG\" --out \"$OUT\" --ckpt \"$MODEL_ROOT/diff-mst/checkpoint.ckpt\""
+    notes: May be skipped at run time if no checkpoint is found.
+  - id: diff2mix
+    name: Diff2Mix
+    group: mix
+    tier: light
+    runnable: false
+    status: no_public_code
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - "Paper appears as arXiv 2608.05442. GitHub searches for AMAAI-Lab/Diff2Mix, sony-research/Diff2Mix, and similar paths returned 404 on 2026-11-22. No public code or weights found."
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP diff2mix: no public code or weights found' && exit 2"
+  - id: megami
+    name: MEGAMI
+    group: mix
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/SonyResearch/MEGAMI"
+    hf_id: null
+    weights:
+      - name: FxGenerator_public.pt
+        source: github_release
+        url: "https://github.com/SonyResearch/MEGAMI/releases/download/v0/FxGenerator_public.pt"
+        size_gb: 1.227
+        size_source: "GitHub release v0 asset, 2026-11-22"
+        dest: megami/FxGenerator_public.pt
+      - name: FxProcessor_public.pt
+        source: github_release
+        url: "https://github.com/SonyResearch/MEGAMI/releases/download/v0/FxProcessor_public.pt"
+        size_gb: 0.202
+        size_source: "GitHub release v0 asset, 2026-11-22"
+        dest: megami/FxProcessor_public.pt
+      - name: CLAP_DA_public.pt
+        source: github_release
+        url: "https://github.com/SonyResearch/MEGAMI/releases/download/v0/CLAP_DA_public.pt"
+        size_gb: 0.008
+        size_source: "GitHub release v0 asset, 2026-11-22"
+        dest: megami/CLAP_DA_public.pt
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - "git+https://github.com/SonyResearch/MEGAMI.git"
+    venv: mix-megami
+    special_setup:
+      - Public weights are on GitHub release v0 (1.437 GB total). Clone SonyResearch/MEGAMI.
+    peak_memory_4min: 6-10 GB estimated
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_megami.py\" --song \"$SONG\" --out \"$OUT\" --weights \"$MODEL_ROOT/megami\""
+  - id: stemfx
+    name: StemFX
+    group: mix
+    tier: light
+    runnable: true
+    status: ok
+    repo: "https://github.com/barry-mir/stemfx"
+    hf_id: barry-mir/stemfx-bsfilm
+    weights:
+      - name: best_checkpoint.pt
+        source: hf
+        repo_id: barry-mir/stemfx-bsfilm
+        size_gb: 0.1146
+        size_source: "HF tree API 2026-11-22, 114.6 MB (README text said ~214 MB; measured file is 0.1146 GB)"
+        dest: hf/barry-mir/stemfx-bsfilm
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.1
+    deps:
+      - stemfx
+    venv: mix-stemfx
+    special_setup:
+      - pip install stemfx. model = stemfx.load() downloads the paper checkpoint from HF. May also pull a splitter checkpoint on first use (the README mentions a SCNet masked checkpoint as a default separator).
+    peak_memory_4min: 8-14 GB estimated (includes a splitter pass)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: No 8-bit/4-bit mode.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_stemfx.py\" --song \"$SONG\" --out \"$OUT\" --weights \"$MODEL_ROOT/hf/barry-mir/stemfx-bsfilm\""
+  - id: llm2fx
+    name: LLM2Fx
+    group: mix
+    tier: heavy
+    runnable: true
+    status: awkward
+    repo: "https://github.com/SonyResearch/LLM2Fx"
+    hf_id: null
+    weights:
+      - name: LLM2Fx datasets/tools (HF collection)
+        source: hf
+        repo_id: null
+        url: "https://huggingface.co/collections/seungheondoh/llm2fx-6821b961b982fe1eab1b00bf"
+        size_gb: null
+        size_source: "this is a dataset/tool collection, not a single model checkpoint"
+        dest: llm2fx/
+    python: 3.11
+    cuda: 12.4
+    torch: >=2.4
+    deps:
+      - "git+https://github.com/SonyResearch/LLM2Fx.git"
+    venv: mix-llm2fx
+    special_setup:
+      - "Awkward: this method drives audio effects with a language model in the loop. It is not a single standalone mixer checkpoint. Clone SonyResearch/LLM2Fx (and llm2fx-tools). You still need a text model \u2014 the runner will try to reuse a local bake-off listener if one is already on the volume, otherwise it skips."
+    peak_memory_4min: depends on the language model you pair it with
+    peak_memory_source: n/a
+    quant_8bit: depends
+    quant_4bit: depends
+    quant_notes: Depends on the paired language model.
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/run_llm2fx.py\" --song \"$SONG\" --out \"$OUT\""
+    notes: May be skipped if no usable local language model is configured.
+  - id: text2fx
+    name: Text2FX
+    group: mix
+    tier: light
+    runnable: false
+    status: no_public_code
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - "No public repo found on 2026-11-22 (tried csteinmetz1/Text2FX, adobe-research/Text2FX, and several close names; all 404)."
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP text2fx: no public code found' && exit 2"
+  - id: juce
+    name: JUCE (app to build)
+    group: deliver
+    tier: light
+    runnable: false
+    status: not_a_pod_job
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - "This is desktop app work, not a model you run on a pod."
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP juce: not a pod model' && exit 2"
+  - id: checklist
+    name: Checklist report formatter
+    group: deliver
+    tier: light
+    runnable: true
+    status: ok
+    repo: null
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps: []
+    venv: measure
+    special_setup:
+      - "No weights. Formats the other tools' JSON reports into a simple click-through checklist."
+    peak_memory_4min: under 1 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/checklist.py\" --song-dir \"$SONG_OUT\""
+  - id: browser
+    name: Browser / Soundtrap automation
+    group: deliver
+    tier: light
+    runnable: false
+    status: not_headless_pod
+    repo: null
+    hf_id: null
+    weights: []
+    python: null
+    cuda: null
+    torch: null
+    deps: []
+    venv: null
+    special_setup:
+      - Needs a logged-in Soundtrap (or similar) browser session. Not a good fit for a headless pod.
+    peak_memory_4min: n/a
+    peak_memory_source: n/a
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "echo 'SKIP browser: needs a logged-in browser, not a headless pod' && exit 2"
+  - id: bounce
+    name: Bounce / package outputs
+    group: deliver
+    tier: light
+    runnable: true
+    status: ok
+    repo: null
+    hf_id: null
+    weights: []
+    python: 3.11
+    cuda: null
+    torch: null
+    deps:
+      - ffmpeg-python
+    venv: measure
+    special_setup:
+      - "No weights. Packs each song's outputs into a delivery folder. Needs ffmpeg."
+    peak_memory_4min: under 1 GB (CPU)
+    peak_memory_source: estimated
+    quant_8bit: false
+    quant_4bit: false
+    quant_notes: n/a
+    run_command: "\"$VENV/bin/python\" \"$CODE_ROOT/tools_wrapper/bounce.py\" --song-dir \"$SONG_OUT\""
+venvs:
+  - name: split
+    tools:
+      - bs-roformer
+      - mel-roformer
+      - karaoke
+      - htdemucs-4
+      - htdemucs-6
+    notes: "audio-separator[gpu] + demucs + shared torch"
+  - name: split-scnet
+    tools:
+      - scnet
+    notes: official SCNet repo
+  - name: split-sam
+    tools:
+      - sam-audio
+    notes: facebookresearch/sam-audio
+  - name: split-audiosep
+    tools:
+      - audiosep
+    notes: Audio-AGI/AudioSep
+  - name: split-banquet
+    tools:
+      - banquet
+    notes: query-bandit
+  - name: measure
+    tools:
+      - beat-this
+      - pyloudnorm
+      - librosa
+      - band-mask
+      - checklist
+      - bounce
+    notes: CPU-friendly measuring tools
+  - name: measure-allin1
+    tools:
+      - allin1
+    notes: isolated because NATTEN/madmom can fight other packages
+  - name: measure-songformer
+    tools:
+      - songformer
+    notes: SongFormer + helper weights
+  - name: measure-essentia
+    tools:
+      - essentia
+    notes: essentia often needs its own install
+  - name: listen-nvidia
+    tools:
+      - music-flamingo
+      - af-next
+      - af3
+    notes: "recent transformers, shared across the three NVIDIA HF models"
+  - name: listen-moss
+    tools:
+      - moss-music
+      - moss-audio
+    notes: OpenMOSS stack
+  - name: listen-step-r1
+    tools:
+      - step-r1
+      - step-r11
+    notes: Step-Audio-R1 custom code
+  - name: listen-step2
+    tools:
+      - step-mini
+    notes: PIN transformers==4.49.0
+  - name: listen-kimi
+    tools:
+      - kimi-audio
+    notes: Kimi-Audio custom code
+  - name: listen-minicpm
+    tools:
+      - minicpm-o45
+    notes: MiniCPM-o custom code
+  - name: listen-mimo
+    tools:
+      - mimo-audio
+    notes: MiMo-Audio + tokenizer
+  - name: listen-gemma
+    tools:
+      - gemma4
+    notes: needs a new-enough transformers for Gemma 4
+  - name: listen-voxtral
+    tools:
+      - voxtral
+    notes: "vLLM preferred, Transformers fallback"
+  - name: mix-fxnorm
+    tools:
+      - fxnorm
+    notes: "older Sony repo, isolated deps"
+  - name: mix-dasp
+    tools:
+      - dasp
+      - st-ito
+    notes: "same author, shared stack"
+  - name: mix-diffmst
+    tools:
+      - diff-mst
+    notes: Diff-MST
+  - name: mix-megami
+    tools:
+      - megami
+    notes: SonyResearch MEGAMI
+  - name: mix-stemfx
+    tools:
+      - stemfx
+    notes: pip stemfx
+  - name: mix-llm2fx
+    tools:
+      - llm2fx
+    notes: needs a language model in the loop
+code_repos:
+  - id: python-audio-separator
+    url: "https://github.com/nomadkaraoke/python-audio-separator.git"
+    dest: python-audio-separator
+  - id: demucs
+    url: "https://github.com/facebookresearch/demucs.git"
+    dest: demucs
+  - id: SCNet
+    url: "https://github.com/starrytong/SCNet.git"
+    dest: SCNet
+  - id: sam-audio
+    url: "https://github.com/facebookresearch/sam-audio.git"
+    dest: sam-audio
+  - id: AudioSep
+    url: "https://github.com/Audio-AGI/AudioSep.git"
+    dest: AudioSep
+  - id: query-bandit
+    url: "https://github.com/kwatcharasupat/query-bandit.git"
+    dest: query-bandit
+  - id: all-in-one
+    url: "https://github.com/mir-aidj/all-in-one.git"
+    dest: all-in-one
+  - id: SongFormer
+    url: "https://github.com/ASLP-lab/SongFormer.git"
+    dest: SongFormer
+  - id: beat_this
+    url: "https://github.com/CPJKU/beat_this.git"
+    dest: beat_this
+  - id: Step-Audio-R1
+    url: "https://github.com/stepfun-ai/Step-Audio-R1.git"
+    dest: Step-Audio-R1
+  - id: Step-Audio2
+    url: "https://github.com/stepfun-ai/Step-Audio2.git"
+    dest: Step-Audio2
+  - id: MOSS-Audio
+    url: "https://github.com/OpenMOSS/MOSS-Audio.git"
+    dest: MOSS-Audio
+  - id: MOSS-Music
+    url: "https://github.com/OpenMOSS/MOSS-Music.git"
+    dest: MOSS-Music
+  - id: MiMo-Audio
+    url: "https://github.com/XiaomiMiMo/MiMo-Audio.git"
+    dest: MiMo-Audio
+  - id: audio-flamingo
+    url: "https://github.com/NVIDIA/audio-flamingo.git"
+    dest: audio-flamingo
+  - id: FxNorm-automix
+    url: "https://github.com/sony/FxNorm-automix.git"
+    dest: FxNorm-automix
+  - id: st-ito
+    url: "https://github.com/csteinmetz1/st-ito.git"
+    dest: st-ito
+  - id: dasp-pytorch
+    url: "https://github.com/csteinmetz1/dasp-pytorch.git"
+    dest: dasp-pytorch
+  - id: Diff-MST
+    url: "https://github.com/sai-soum/Diff-MST.git"
+    dest: Diff-MST
+  - id: MEGAMI
+    url: "https://github.com/SonyResearch/MEGAMI.git"
+    dest: MEGAMI
+  - id: stemfx
+    url: "https://github.com/barry-mir/stemfx.git"
+    dest: stemfx
+  - id: LLM2Fx
+    url: "https://github.com/SonyResearch/LLM2Fx.git"
+    dest: LLM2Fx

@@ -1,0 +1,117 @@
+{
+  "pod": "r11",
+  "finished": "2026-12-09 15:49:21",
+  "minutes": 0.5,
+  "ok": 9,
+  "runs": 9,
+  "rows": [
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "smoke",
+      "tool": "loudness",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 2.8,
+      "problems": "",
+      "finished": "2026-12-09 15:48:53"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "smoke",
+      "tool": "librosa",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 6.4,
+      "problems": "",
+      "finished": "2026-12-09 15:48:59"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "smoke",
+      "tool": "step-r11",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.3,
+      "problems": "",
+      "finished": "2026-12-09 15:49:00"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 3.0,
+      "problems": "",
+      "finished": "2026-12-09 15:49:03"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 3.2,
+      "problems": "",
+      "finished": "2026-12-09 15:49:07"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 7.2,
+      "problems": "",
+      "finished": "2026-12-09 15:49:14"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 6.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:20"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "step-r11",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:21"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "r11",
+      "phase": "real",
+      "tool": "step-r11",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:21"
+    }
+  ]
+}

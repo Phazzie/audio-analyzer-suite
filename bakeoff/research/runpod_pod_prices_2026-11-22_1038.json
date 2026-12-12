@@ -1,0 +1,222 @@
+{
+  "source": "api.runpod.io/graphql",
+  "retrieved": "2026-11-22T10:38:00-05:00",
+  "gpuTypes_of_interest": [
+    {
+      "id": "NVIDIA RTX A4000",
+      "displayName": "RTX A4000",
+      "memoryInGb": 16,
+      "communityPrice": 0.17,
+      "securePrice": 0.25,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX A4500",
+      "displayName": "RTX A4500",
+      "memoryInGb": 20,
+      "communityPrice": 0.19,
+      "securePrice": 0.25,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA L4",
+      "displayName": "L4",
+      "memoryInGb": 24,
+      "communityPrice": 0.44,
+      "securePrice": 0.69,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb",
+      "displayName": "PRO 6000 MIG 24GB",
+      "memoryInGb": 24,
+      "communityPrice": 0.5,
+      "securePrice": 0.69,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 3090",
+      "displayName": "RTX 3090",
+      "memoryInGb": 24,
+      "communityPrice": 0.22,
+      "securePrice": 0.5,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 3090 Ti",
+      "displayName": "RTX 3090 Ti",
+      "memoryInGb": 24,
+      "communityPrice": 0.27,
+      "securePrice": 0.46,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 4090",
+      "displayName": "RTX 4090",
+      "memoryInGb": 24,
+      "communityPrice": 0.34,
+      "securePrice": 0.89,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX A5000",
+      "displayName": "RTX A5000",
+      "memoryInGb": 24,
+      "communityPrice": 0.16,
+      "securePrice": 0.27,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4000 Blackwell",
+      "displayName": "RTX PRO 4000",
+      "memoryInGb": 24,
+      "communityPrice": 0.5,
+      "securePrice": 0.57,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX 5000 Ada Generation",
+      "displayName": "RTX 5000 Ada",
+      "memoryInGb": 32,
+      "communityPrice": 0.49,
+      "securePrice": 0.83,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 5090",
+      "displayName": "RTX 5090",
+      "memoryInGb": 32,
+      "communityPrice": 0.69,
+      "securePrice": 1.39,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4500 Blackwell",
+      "displayName": "RTX PRO 4500",
+      "memoryInGb": 32,
+      "communityPrice": 0.34,
+      "securePrice": 0.72,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "displayName": "RTX PRO 4500 SE",
+      "memoryInGb": 32,
+      "communityPrice": 0.5,
+      "securePrice": 0.72,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA A40",
+      "displayName": "A40",
+      "memoryInGb": 48,
+      "communityPrice": 0.35,
+      "securePrice": 0.59,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA L40",
+      "displayName": "L40",
+      "memoryInGb": 48,
+      "communityPrice": 0.69,
+      "securePrice": 0.82,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA L40S",
+      "displayName": "L40S",
+      "memoryInGb": 48,
+      "communityPrice": 0.79,
+      "securePrice": 1.09,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "displayName": "PRO 6000 MIG 48GB",
+      "memoryInGb": 48,
+      "communityPrice": 1,
+      "securePrice": 1.39,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX 6000 Ada Generation",
+      "displayName": "RTX 6000 Ada",
+      "memoryInGb": 48,
+      "communityPrice": 0.74,
+      "securePrice": 1.09,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX A6000",
+      "displayName": "RTX A6000",
+      "memoryInGb": 48,
+      "communityPrice": 0.33,
+      "securePrice": 0.69,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 5000 Blackwell",
+      "displayName": "RTX PRO 5000",
+      "memoryInGb": 48,
+      "communityPrice": 0.82,
+      "securePrice": 0.96,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA A100 80GB PCIe",
+      "displayName": "A100 PCIe",
+      "memoryInGb": 80,
+      "communityPrice": 1.19,
+      "securePrice": 2.09,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA A100-SXM4-80GB",
+      "displayName": "A100 SXM",
+      "memoryInGb": 80,
+      "communityPrice": 1.39,
+      "securePrice": 2.19,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA H100 PCIe",
+      "displayName": "H100 PCIe",
+      "memoryInGb": 80,
+      "communityPrice": 1.99,
+      "securePrice": 2.89,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA H100 80GB HBM3",
+      "displayName": "H100 SXM",
+      "memoryInGb": 80,
+      "communityPrice": 2.69,
+      "securePrice": 4.39,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "displayName": "RTX PRO 6000",
+      "memoryInGb": 96,
+      "communityPrice": 1.69,
+      "securePrice": 2.69,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "displayName": "RTX PRO 6000 MaxQ",
+      "memoryInGb": 96,
+      "communityPrice": 1.64,
+      "securePrice": 0.5,
+      "manufacturer": "Nvidia"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "displayName": "RTX PRO 6000 WK",
+      "memoryInGb": 96,
+      "communityPrice": 1.69,
+      "securePrice": 2.79,
+      "manufacturer": "Nvidia"
+    }
+  ]
+}

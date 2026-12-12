@@ -1,0 +1,602 @@
+{
+  "nvidia/music-flamingo-2601-hf": {
+    "file_count": 13,
+    "total_gb": 16.547,
+    "weight_gb": 16.535,
+    "weights": [
+      {
+        "path": "model.safetensors",
+        "gb": 16.535,
+        "bytes": 16534531504
+      }
+    ],
+    "all_weight_count": 1
+  },
+  "nvidia/audio-flamingo-next-hf": {
+    "file_count": 12,
+    "total_gb": 16.546,
+    "weight_gb": 16.535,
+    "weights": [
+      {
+        "path": "model.safetensors",
+        "gb": 16.535,
+        "bytes": 16534531504
+      }
+    ],
+    "all_weight_count": 1
+  },
+  "nvidia/audio-flamingo-3-hf": {
+    "file_count": 27,
+    "total_gb": 34.496,
+    "weight_gb": 34.479,
+    "weights": [
+      {
+        "path": "model.safetensors",
+        "gb": 16.535,
+        "bytes": 16534531504
+      },
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 4.991,
+        "bytes": 4991497784
+      },
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 4.933,
+        "bytes": 4932752872
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 4.886,
+        "bytes": 4886285784
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 1.724,
+        "bytes": 1723994720
+      },
+      {
+        "path": "think/non_lora_trainables.bin",
+        "gb": 1.087,
+        "bytes": 1087186621
+      },
+      {
+        "path": "think/adapter_model.safetensors",
+        "gb": 0.323,
+        "bytes": 323020408
+      }
+    ],
+    "all_weight_count": 7
+  },
+  "OpenMOSS-Team/MOSS-Music-8B-Instruct": {
+    "file_count": 24,
+    "total_gb": 18.119,
+    "weight_gb": 18.105,
+    "weights": [
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 5.0,
+        "bytes": 4999847576
+      },
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 4.983,
+        "bytes": 4983069688
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 4.931,
+        "bytes": 4931219872
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 3.191,
+        "bytes": 3190899504
+      }
+    ],
+    "all_weight_count": 4
+  },
+  "OpenMOSS-Team/MOSS-Audio-8B-Thinking": {
+    "file_count": 30,
+    "total_gb": 18.118,
+    "weight_gb": 18.105,
+    "weights": [
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 5.0,
+        "bytes": 4999847608
+      },
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 4.983,
+        "bytes": 4983069720
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 4.931,
+        "bytes": 4931218512
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 3.191,
+        "bytes": 3190899536
+      }
+    ],
+    "all_weight_count": 4
+  },
+  "stepfun-ai/Step-Audio-R1": {
+    "file_count": 19,
+    "total_gb": 66.988,
+    "weight_gb": 66.974,
+    "weights": [
+      {
+        "path": "model-00001.safetensors",
+        "gb": 9.814,
+        "bytes": 9814266712
+      },
+      {
+        "path": "model-00003.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00004.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00005.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00006.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00002.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118736
+      },
+      {
+        "path": "model-00007.safetensors",
+        "gb": 8.399,
+        "bytes": 8399347120
+      }
+    ],
+    "all_weight_count": 7
+  },
+  "stepfun-ai/Step-Audio-R1.1": {
+    "file_count": 20,
+    "total_gb": 66.988,
+    "weight_gb": 66.974,
+    "weights": [
+      {
+        "path": "model-00001.safetensors",
+        "gb": 9.814,
+        "bytes": 9814266712
+      },
+      {
+        "path": "model-00003.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00004.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00005.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00006.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118784
+      },
+      {
+        "path": "model-00002.safetensors",
+        "gb": 9.752,
+        "bytes": 9752118736
+      },
+      {
+        "path": "model-00007.safetensors",
+        "gb": 8.399,
+        "bytes": 8399347120
+      }
+    ],
+    "all_weight_count": 7
+  },
+  "stepfun-ai/Step-Audio-2-mini": {
+    "file_count": 27,
+    "total_gb": 17.884,
+    "weight_gb": 17.862,
+    "weights": [
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 4.988,
+        "bytes": 4988307424
+      },
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 4.933,
+        "bytes": 4932751008
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 4.925,
+        "bytes": 4925370984
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 1.784,
+        "bytes": 1784019520
+      },
+      {
+        "path": "token2wav/flow.pt",
+        "gb": 0.623,
+        "bytes": 623466603
+      },
+      {
+        "path": "token2wav/speech_tokenizer_v2_25hz.onnx",
+        "gb": 0.496,
+        "bytes": 496082973
+      },
+      {
+        "path": "token2wav/hift.pt",
+        "gb": 0.083,
+        "bytes": 83390254
+      },
+      {
+        "path": "token2wav/campplus.onnx",
+        "gb": 0.028,
+        "bytes": 28303423
+      }
+    ],
+    "all_weight_count": 8
+  },
+  "moonshotai/Kimi-Audio-7B-Instruct": {
+    "file_count": 47,
+    "total_gb": 38.541,
+    "weight_gb": 38.541,
+    "weights": [
+      {
+        "path": "audio_detokenizer/model.pt",
+        "gb": 19.009,
+        "bytes": 19008505142
+      },
+      {
+        "path": "model-36-of-36.safetensors",
+        "gb": 3.622,
+        "bytes": 3622320648
+      },
+      {
+        "path": "model-29-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-30-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-31-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-32-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-33-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-34-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117264
+      },
+      {
+        "path": "model-11-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-12-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-13-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-14-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-15-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-16-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-17-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-18-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-19-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-20-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-21-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-22-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-23-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-24-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-25-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-26-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-27-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-28-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117208
+      },
+      {
+        "path": "model-1-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117192
+      },
+      {
+        "path": "model-10-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117192
+      },
+      {
+        "path": "model-2-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117192
+      },
+      {
+        "path": "model-3-of-35.safetensors",
+        "gb": 0.466,
+        "bytes": 466117192
+      }
+    ],
+    "all_weight_count": 37
+  },
+  "openbmb/MiniCPM-o-4_5": {
+    "file_count": 47,
+    "total_gb": 20.034,
+    "weight_gb": 19.975,
+    "weights": [
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 5.302,
+        "bytes": 5301855080
+      },
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 5.302,
+        "bytes": 5301855048
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 5.273,
+        "bytes": 5273477136
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 2.867,
+        "bytes": 2866549964
+      },
+      {
+        "path": "assets/token2wav/flow.pt",
+        "gb": 0.623,
+        "bytes": 623466603
+      },
+      {
+        "path": "assets/token2wav/speech_tokenizer_v2_25hz.onnx",
+        "gb": 0.496,
+        "bytes": 496082973
+      },
+      {
+        "path": "assets/token2wav/hift.pt",
+        "gb": 0.083,
+        "bytes": 83390254
+      },
+      {
+        "path": "assets/token2wav/campplus.onnx",
+        "gb": 0.028,
+        "bytes": 28303423
+      }
+    ],
+    "all_weight_count": 8
+  },
+  "XiaomiMiMo/MiMo-Audio-7B-Instruct": {
+    "file_count": 14,
+    "total_gb": 16.053,
+    "weight_gb": 16.037,
+    "weights": [
+      {
+        "path": "model-00002-of-00004.safetensors",
+        "gb": 4.962,
+        "bytes": 4962282376
+      },
+      {
+        "path": "model-00001-of-00004.safetensors",
+        "gb": 4.961,
+        "bytes": 4961126848
+      },
+      {
+        "path": "model-00003-of-00004.safetensors",
+        "gb": 4.079,
+        "bytes": 4079316352
+      },
+      {
+        "path": "model-00004-of-00004.safetensors",
+        "gb": 2.035,
+        "bytes": 2034535464
+      }
+    ],
+    "all_weight_count": 4
+  },
+  "XiaomiMiMo/MiMo-Audio-Tokenizer": {
+    "file_count": 4,
+    "total_gb": 3.907,
+    "weight_gb": 3.907,
+    "weights": [
+      {
+        "path": "model.safetensors",
+        "gb": 3.907,
+        "bytes": 3906690080
+      }
+    ],
+    "all_weight_count": 1
+  },
+  "google/gemma-4-12B-it": {
+    "file_count": 9,
+    "total_gb": 23.952,
+    "weight_gb": 23.92,
+    "weights": [
+      {
+        "path": "model.safetensors",
+        "gb": 23.92,
+        "bytes": 23919549408
+      }
+    ],
+    "all_weight_count": 1
+  },
+  "mistralai/Voxtral-Small-24B-2507": {
+    "file_count": 20,
+    "total_gb": 97.062,
+    "weight_gb": 97.047,
+    "weights": [
+      {
+        "path": "consolidated.safetensors",
+        "gb": 48.52,
+        "bytes": 48519877672
+      },
+      {
+        "path": "model-00001-of-00011.safetensors",
+        "gb": 4.948,
+        "bytes": 4947893992
+      },
+      {
+        "path": "model-00004-of-00011.safetensors",
+        "gb": 4.886,
+        "bytes": 4886472248
+      },
+      {
+        "path": "model-00007-of-00011.safetensors",
+        "gb": 4.886,
+        "bytes": 4886472248
+      },
+      {
+        "path": "model-00005-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593376
+      },
+      {
+        "path": "model-00008-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593376
+      },
+      {
+        "path": "model-00006-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593368
+      },
+      {
+        "path": "model-00009-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593368
+      },
+      {
+        "path": "model-00003-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593344
+      },
+      {
+        "path": "model-00002-of-00011.safetensors",
+        "gb": 4.782,
+        "bytes": 4781593336
+      },
+      {
+        "path": "model-00010-of-00011.safetensors",
+        "gb": 3.67,
+        "bytes": 3670112232
+      },
+      {
+        "path": "model-00011-of-00011.safetensors",
+        "gb": 1.447,
+        "bytes": 1447035256
+      }
+    ],
+    "all_weight_count": 12
+  },
+  "facebook/sam-audio-large": {
+    "file_count": 5,
+    "total_gb": 14.861,
+    "weight_gb": 14.861,
+    "weights": [
+      {
+        "path": "checkpoint.pt",
+        "gb": 14.861,
+        "bytes": 14861356211
+      }
+    ],
+    "all_weight_count": 1
+  }
+}

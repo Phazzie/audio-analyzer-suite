@@ -1,0 +1,1001 @@
+{
+  "source": "https://api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD",
+  "retrieved": "2026-11-23T02:24:00-05:00",
+  "gpus": [
+    {
+      "id": "NVIDIA RTX 2000 Ada Generation",
+      "name": "RTX 2000 Ada",
+      "memory": 16,
+      "price_community": 0.5,
+      "price_secure": 0.24,
+      "price_serverless": 0.58,
+      "availability": "NONE",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_16"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 4080 SUPER",
+      "name": "RTX 4080 SUPER",
+      "memory": 16,
+      "price_community": 0.28,
+      "price_secure": 0.5,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 4,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA GeForce RTX 5080",
+      "name": "RTX 5080",
+      "memory": 16,
+      "price_community": 0.39,
+      "price_secure": 0.59,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 8,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA RTX A4000",
+      "name": "RTX A4000",
+      "memory": 16,
+      "price_community": 0.17,
+      "price_secure": 0.25,
+      "price_serverless": 0.58,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_16"
+    },
+    {
+      "id": "Tesla V100-SXM2-16GB",
+      "name": "V100 SXM2",
+      "memory": 16,
+      "price_community": 0.23,
+      "price_secure": 0,
+      "price_serverless": null,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 8,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA RTX 4000 Ada Generation",
+      "name": "RTX 4000 Ada",
+      "memory": 20,
+      "price_community": 0.2,
+      "price_secure": 0.28,
+      "price_serverless": 0.58,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_16"
+    },
+    {
+      "id": "NVIDIA RTX A4500",
+      "name": "RTX A4500",
+      "memory": 20,
+      "price_community": 0.19,
+      "price_secure": 0.25,
+      "price_serverless": 0.58,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 4,
+        "secure": 4
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_16"
+    },
+    {
+      "id": "NVIDIA L4",
+      "name": "L4",
+      "memory": 24,
+      "price_community": 0.44,
+      "price_secure": 0.69,
+      "price_serverless": 0.75,
+      "availability": "NONE",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 1,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        }
+      ],
+      "pool": "AMPERE_24"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb",
+      "name": "PRO 6000 MIG 24GB",
+      "memory": 24,
+      "price_community": 0.5,
+      "price_secure": 0.69,
+      "price_serverless": 0.75,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 32
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-PA-1",
+          "name": "US-PA-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-WA-1",
+          "name": "US-WA-1"
+        }
+      ],
+      "pool": "AMPERE_24"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 3090",
+      "name": "RTX 3090",
+      "memory": 24,
+      "price_community": 0.22,
+      "price_secure": 0.5,
+      "price_serverless": 0.75,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_24"
+    },
+    {
+      "id": "NVIDIA GeForce RTX 3090 Ti",
+      "name": "RTX 3090 Ti",
+      "memory": 24,
+      "price_community": 0.27,
+      "price_secure": 0.46,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 4,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA GeForce RTX 4090",
+      "name": "RTX 4090",
+      "memory": 24,
+      "price_community": 0.34,
+      "price_secure": 0.89,
+      "price_serverless": 1.34,
+      "availability": "MEDIUM",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-CZ-1",
+          "name": "EU-CZ-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EU-RO-1",
+          "name": "EU-RO-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-1",
+          "name": "EUR-IS-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-IL-1",
+          "name": "US-IL-1"
+        }
+      ],
+      "pool": "ADA_24"
+    },
+    {
+      "id": "NVIDIA RTX A5000",
+      "name": "RTX A5000",
+      "memory": 24,
+      "price_community": 0.16,
+      "price_secure": 0.27,
+      "price_serverless": 0.75,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 10,
+        "secure": 10
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-SE-1",
+          "name": "EU-SE-1"
+        }
+      ],
+      "pool": "AMPERE_24"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4000 Blackwell",
+      "name": "RTX PRO 4000",
+      "memory": 24,
+      "price_community": 0.5,
+      "price_secure": 0.57,
+      "price_serverless": null,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 1,
+        "secure": 5
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-RO-1",
+          "name": "EU-RO-1"
+        }
+      ],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA RTX 5000 Ada Generation",
+      "name": "RTX 5000 Ada",
+      "memory": 32,
+      "price_community": 0.49,
+      "price_secure": 0.83,
+      "price_serverless": null,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 4,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA GeForce RTX 5090",
+      "name": "RTX 5090",
+      "memory": 32,
+      "price_community": 0.69,
+      "price_secure": 1.39,
+      "price_serverless": 1.89,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "ADA_32_PRO"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4500 Blackwell",
+      "name": "RTX PRO 4500",
+      "memory": 32,
+      "price_community": 0.34,
+      "price_secure": 0.72,
+      "price_serverless": 1.15,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-RO-1",
+          "name": "EU-RO-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-1",
+          "name": "EUR-IS-1"
+        }
+      ],
+      "pool": "BLACKWELL_32"
+    },
+    {
+      "id": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+      "name": "RTX PRO 4500 SE",
+      "memory": 32,
+      "price_community": 0.5,
+      "price_secure": 0.72,
+      "price_serverless": 1.15,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "US-KS-2",
+          "name": "US-KS-2"
+        }
+      ],
+      "pool": "BLACKWELL_32"
+    },
+    {
+      "id": "NVIDIA A100-SXM4-40GB",
+      "name": "A100 SXM 40GB",
+      "memory": 40,
+      "price_community": 1,
+      "price_secure": 0,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 2,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA A40",
+      "name": "A40",
+      "memory": 48,
+      "price_community": 0.35,
+      "price_secure": 0.59,
+      "price_serverless": 1.22,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 1,
+        "secure": 10
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-SE-1",
+          "name": "EU-SE-1"
+        }
+      ],
+      "pool": "AMPERE_48"
+    },
+    {
+      "id": "NVIDIA L40",
+      "name": "L40",
+      "memory": 48,
+      "price_community": 0.69,
+      "price_secure": 0.82,
+      "price_serverless": 1.89,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 10,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "ADA_48_PRO"
+    },
+    {
+      "id": "NVIDIA L40S",
+      "name": "L40S",
+      "memory": 48,
+      "price_community": 0.79,
+      "price_secure": 1.09,
+      "price_serverless": 1.89,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        }
+      ],
+      "pool": "ADA_48_PRO"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb",
+      "name": "PRO 6000 MIG 48GB",
+      "memory": 48,
+      "price_community": 1,
+      "price_secure": 1.39,
+      "price_serverless": 1.89,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 16
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-PA-1",
+          "name": "US-PA-1"
+        }
+      ],
+      "pool": "ADA_48_PRO"
+    },
+    {
+      "id": "NVIDIA RTX 6000 Ada Generation",
+      "name": "RTX 6000 Ada",
+      "memory": 48,
+      "price_community": 0.74,
+      "price_secure": 1.09,
+      "price_serverless": 1.89,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 7,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "US-WA-1",
+          "name": "US-WA-1"
+        }
+      ],
+      "pool": "ADA_48_PRO"
+    },
+    {
+      "id": "NVIDIA RTX A6000",
+      "name": "RTX A6000",
+      "memory": 48,
+      "price_community": 0.33,
+      "price_secure": 0.69,
+      "price_serverless": 1.22,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 3,
+        "secure": 10
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-SE-1",
+          "name": "EU-SE-1"
+        }
+      ],
+      "pool": "AMPERE_48"
+    },
+    {
+      "id": "NVIDIA RTX PRO 5000 Blackwell",
+      "name": "RTX PRO 5000",
+      "memory": 48,
+      "price_community": 0.82,
+      "price_secure": 0.96,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA A100 80GB PCIe",
+      "name": "A100 PCIe",
+      "memory": 80,
+      "price_community": 1.19,
+      "price_secure": 2.09,
+      "price_serverless": 2.99,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 6,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "AMPERE_80"
+    },
+    {
+      "id": "NVIDIA A100-SXM4-80GB",
+      "name": "A100 SXM",
+      "memory": 80,
+      "price_community": 1.39,
+      "price_secure": 2.19,
+      "price_serverless": 2.99,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-1",
+          "name": "EUR-IS-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-MD-1",
+          "name": "US-MD-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-MO-1",
+          "name": "US-MO-1"
+        }
+      ],
+      "pool": "AMPERE_80"
+    },
+    {
+      "id": "NVIDIA H100 PCIe",
+      "name": "H100 PCIe",
+      "memory": 80,
+      "price_community": 1.99,
+      "price_secure": 2.89,
+      "price_serverless": 5.89,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 1,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "ADA_80_PRO"
+    },
+    {
+      "id": "NVIDIA H100 80GB HBM3",
+      "name": "H100 SXM",
+      "memory": 80,
+      "price_community": 2.69,
+      "price_secure": 4.39,
+      "price_serverless": 5.89,
+      "availability": "HIGH",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 1,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "MEDIUM",
+          "id": "AP-IN-1",
+          "name": "AP-IN-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "AP-JP-1",
+          "name": "AP-JP-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "CA-MTL-1",
+          "name": "CA-MTL-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EU-FR-1",
+          "name": "EU-FR-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-3",
+          "name": "EUR-IS-3"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-NO-2",
+          "name": "EUR-NO-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-CA-2",
+          "name": "US-CA-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-GA-2",
+          "name": "US-GA-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-MO-1",
+          "name": "US-MO-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-NE-1",
+          "name": "US-NE-1"
+        }
+      ],
+      "pool": "ADA_80_PRO"
+    },
+    {
+      "id": "NVIDIA H100 NVL",
+      "name": "H100 NVL",
+      "memory": 94,
+      "price_community": 2.59,
+      "price_secure": 3.19,
+      "price_serverless": 5.89,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 10,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": "ADA_80_PRO"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "name": "RTX PRO 6000",
+      "memory": 96,
+      "price_community": 1.69,
+      "price_secure": 2.69,
+      "price_serverless": 3.69,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 9,
+        "secure": 9
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-CZ-1",
+          "name": "EU-CZ-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-1",
+          "name": "EUR-IS-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-2",
+          "name": "EUR-IS-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-MD-1",
+          "name": "US-MD-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-MO-2",
+          "name": "US-MO-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-NC-1",
+          "name": "US-NC-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-NC-2",
+          "name": "US-NC-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-NC-3",
+          "name": "US-NC-3"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-PA-1",
+          "name": "US-PA-1"
+        }
+      ],
+      "pool": "BLACKWELL_96"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+      "name": "RTX PRO 6000 MaxQ",
+      "memory": 96,
+      "price_community": 1.64,
+      "price_secure": 0.5,
+      "price_serverless": 3.69,
+      "availability": "NONE",
+      "community_offered": true,
+      "secure_offered": false,
+      "maxCount": {
+        "community": 2,
+        "secure": 0
+      },
+      "dataCenters": [],
+      "pool": "BLACKWELL_96"
+    },
+    {
+      "id": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+      "name": "RTX PRO 6000 WK",
+      "memory": 96,
+      "price_community": 1.69,
+      "price_secure": 2.79,
+      "price_serverless": 3.69,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 4,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-CZ-1",
+          "name": "EU-CZ-1"
+        }
+      ],
+      "pool": "BLACKWELL_96"
+    },
+    {
+      "id": "NVIDIA H200",
+      "name": "H200 SXM",
+      "memory": 141,
+      "price_community": 3.59,
+      "price_secure": 5.29,
+      "price_serverless": 6.99,
+      "availability": "MEDIUM",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 8,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "AP-JP-1",
+          "name": "AP-JP-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "CA-MTL-3",
+          "name": "CA-MTL-3"
+        },
+        {
+          "availability": "LOW",
+          "id": "CA-MTL-4",
+          "name": "CA-MTL-4"
+        },
+        {
+          "availability": "LOW",
+          "id": "EU-FR-1",
+          "name": "EU-FR-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-4",
+          "name": "EUR-IS-4"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-5",
+          "name": "EUR-IS-5"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-CA-2",
+          "name": "US-CA-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-CO-1",
+          "name": "US-CO-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-GA-2",
+          "name": "US-GA-2"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-NC-1",
+          "name": "US-NC-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-PA-1",
+          "name": "US-PA-1"
+        }
+      ],
+      "pool": "HOPPER_141"
+    },
+    {
+      "id": "NVIDIA H200 NVL",
+      "name": "H200 NVL",
+      "memory": 143,
+      "price_community": 0.5,
+      "price_secure": 3.79,
+      "price_serverless": null,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "US-MD-1",
+          "name": "US-MD-1"
+        }
+      ],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA B200",
+      "name": "B200",
+      "memory": 180,
+      "price_community": 5.98,
+      "price_secure": 7.99,
+      "price_serverless": 10.79,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "US-NC-2",
+          "name": "US-NC-2"
+        }
+      ],
+      "pool": "BLACKWELL_180"
+    },
+    {
+      "id": "AMD Instinct MI300X OAM",
+      "name": "MI300X",
+      "memory": 192,
+      "price_community": 0.5,
+      "price_secure": 2.39,
+      "price_serverless": null,
+      "availability": "NONE",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": null
+    },
+    {
+      "id": "NVIDIA B300 SXM6 AC",
+      "name": "B300",
+      "memory": 288,
+      "price_community": 6.94,
+      "price_secure": 8.99,
+      "price_serverless": 11.99,
+      "availability": "LOW",
+      "community_offered": true,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [
+        {
+          "availability": "LOW",
+          "id": "EU-NL-1",
+          "name": "EU-NL-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "EUR-IS-1",
+          "name": "EUR-IS-1"
+        },
+        {
+          "availability": "LOW",
+          "id": "US-WA-2",
+          "name": "US-WA-2"
+        }
+      ],
+      "pool": "BLACKWELL_288"
+    },
+    {
+      "id": "AMD Instinct MI350 OAM",
+      "name": "MI350X",
+      "memory": 294,
+      "price_community": 0.5,
+      "price_secure": 5.49,
+      "price_serverless": null,
+      "availability": "LOW",
+      "community_offered": false,
+      "secure_offered": true,
+      "maxCount": {
+        "community": 0,
+        "secure": 8
+      },
+      "dataCenters": [],
+      "pool": null
+    }
+  ]
+}

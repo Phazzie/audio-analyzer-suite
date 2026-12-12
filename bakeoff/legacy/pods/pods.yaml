@@ -1,0 +1,73 @@
+# Per-pod tool lists. Canonical file is pods.json.
+pods:
+  - id: split-measure
+    tools:
+      - karaoke
+      - bs-roformer
+      - mel-roformer
+      - htdemucs-4
+      - sam-audio
+      - songformer
+      - beat-this
+      - allin1
+      - pyloudnorm
+      - librosa
+      - band-mask
+    primary_card: NVIDIA RTX A6000
+    community_usd_per_hr: 0.33
+    download_gb: 20.37
+    songs: 3-4
+  - id: mix-text2fx
+    tools:
+      - text2fx
+      - dasp
+    primary_card: NVIDIA GeForce RTX 4090
+    community_usd_per_hr: 0.34
+    download_gb: 0.69
+    songs: 3-4
+  - id: mix-auto
+    tools:
+      - stemfx
+      - megami
+      - fxnorm
+      - llm2fx
+      - htdemucs-4
+    primary_card: NVIDIA GeForce RTX 4090
+    community_usd_per_hr: 0.34
+    download_gb: 1.66
+    songs: 3-4
+  - id: listen-music-flamingo
+    tools:
+      - music-flamingo
+    primary_card: NVIDIA RTX A6000
+    community_usd_per_hr: 0.33
+    download_gb: 16.547
+    songs: 3-4
+  - id: listen-af-next
+    tools:
+      - af-next
+    primary_card: NVIDIA RTX A6000
+    community_usd_per_hr: 0.33
+    download_gb: 16.546
+    songs: 3-4
+  - id: listen-moss-music
+    tools:
+      - moss-music
+    primary_card: NVIDIA RTX A6000
+    community_usd_per_hr: 0.33
+    download_gb: 18.119
+    songs: 3-4
+  - id: listen-step-mini
+    tools:
+      - step-mini
+    primary_card: NVIDIA RTX A6000
+    community_usd_per_hr: 0.33
+    download_gb: 17.884
+    songs: 3-4
+  - id: listen-step-r11
+    tools:
+      - step-r11
+    primary_card: NVIDIA RTX PRO 6000 Blackwell Server Edition
+    community_usd_per_hr: 1.69
+    download_gb: 66.988
+    songs: 3-4

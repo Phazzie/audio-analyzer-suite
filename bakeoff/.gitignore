@@ -1,0 +1,36 @@
+# The repo's root .gitignore ignores every *.json file. The bake-off's tool list, pod plan,
+# research notes and run summaries are JSON, so re-include them here.
+!*.json
+!**/*.json
+
+# Python caches and isolated installs ("venvs")
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+venvs/
+
+# Audio files (songs, stems, auto-mixed copies)
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.aac
+*.opus
+*.aiff
+
+# Model weights
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+models/
+
+# Run outputs and prepared songs: keep these out except the small summaries already committed
+staging/
+runs/**/*.wav
+runs/**/fakepods/

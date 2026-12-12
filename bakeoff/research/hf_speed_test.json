@@ -1,0 +1,12 @@
+{
+  "file": "ASLP-lab/SongFormer/model.safetensors",
+  "bytes": 2755035132,
+  "gb_decimal": 2.755,
+  "elapsed_seconds": 14.81,
+  "megabytes_per_sec": 186.08,
+  "megabits_per_sec": 1488.6,
+  "hf_transfer": true,
+  "machine": "agent box, not a RunPod datacenter",
+  "started_local": "2026-11-22 10:35:54 EST",
+  "returncode": 0
+}

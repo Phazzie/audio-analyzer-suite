@@ -1,0 +1,153 @@
+{
+  "pod": "listen-a",
+  "finished": "2026-12-09 15:49:15",
+  "minutes": 0.5,
+  "ok": 12,
+  "runs": 12,
+  "rows": [
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "smoke",
+      "tool": "loudness",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 1.6,
+      "problems": "",
+      "finished": "2026-12-09 15:48:45"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "smoke",
+      "tool": "librosa",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 5.2,
+      "problems": "",
+      "finished": "2026-12-09 15:48:50"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "smoke",
+      "tool": "af-next",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.3,
+      "problems": "",
+      "finished": "2026-12-09 15:48:51"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "smoke",
+      "tool": "step-mini",
+      "song": "s00",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.3,
+      "problems": "",
+      "finished": "2026-12-09 15:48:52"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 3.9,
+      "problems": "",
+      "finished": "2026-12-09 15:48:56"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "loudness",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 2.7,
+      "problems": "",
+      "finished": "2026-12-09 15:48:59"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 7.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:06"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "librosa",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 7.2,
+      "problems": "",
+      "finished": "2026-12-09 15:49:13"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "af-next",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:14"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "af-next",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:14"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "step-mini",
+      "song": "s01",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:14"
+    },
+    {
+      "run_id": "fake-20261209-154831",
+      "pod": "listen-a",
+      "phase": "real",
+      "tool": "step-mini",
+      "song": "s02",
+      "status": "ok",
+      "rc": 0,
+      "seconds": 0.1,
+      "problems": "",
+      "finished": "2026-12-09 15:49:15"
+    }
+  ]
+}

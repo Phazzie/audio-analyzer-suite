@@ -1,0 +1,18 @@
+{
+  "schema": "soundtrap-settings/1",
+  "what_this_is": "One format for every tool's mixing settings, shaped like Soundtrap's own controls, so each tool's suggestion can be copied into Soundtrap the same way.",
+  "per_track_fields": {
+    "track": "lead_vocal | backing_vocals | bass | drums | other | full_mix",
+    "volume_change_db": "move the track fader by this many dB (negative = down)",
+    "pan": "-100 = full left, 0 = centre, +100 = full right (null = leave as is)",
+    "visual_eq": "Soundtrap Visual EQ, up to 5 bands: [{band 1-5, frequency_hz, gain_db, q, shape}] where shape is 'shelf' or 'peak' as computed; check the band's shape in Soundtrap",
+    "dynamics_compressor": "Soundtrap Dynamics Compressor: {threshold_db, ratio, attack_ms, release_ms, knee_db}",
+    "volume_after_compressor_db": "extra level after the compressor (a makeup gain); Soundtrap's Dynamics Compressor lists no makeup knob, so add it to the track volume",
+    "reverb": "{amount_percent}"
+  },
+  "checked_against_soundtrap_docs": {
+    "visual_eq": "5-band EQ with frequency, gain and Q per band (support.soundtrap.com 'Effects: Visual EQ', Feb 27 2026)",
+    "dynamics_compressor": "attack, release, ratio, knee, threshold (blog.soundtrap.com compression article, Jan 2024)",
+    "not_checked": "exact knob ranges, the pan scale, and reverb parameter names were not found in Soundtrap's docs; confirm on screen"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "file": "microsoft/msclap/CLAP_weights_2022.pth",
+  "path": "/tmp/hf-speed-test2/CLAP_weights_2022.pth",
+  "bytes": 2333972488,
+  "gb_decimal": 2.334,
+  "elapsed_seconds": 16.79,
+  "megabytes_per_sec": 139.03,
+  "megabits_per_sec": 1112.2,
+  "hf_xet_high_performance": true,
+  "isolated_cache": true,
+  "machine": "agent box, not a RunPod datacenter",
+  "started_local": "2026-11-22 10:38:17 EST",
+  "returncode": 0
+}
